@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frezze — System Marki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marcellus&family=Tenor+Sans&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #2a221a; font-family: 'Cormorant Garamond', serif; }
+    body { min-height: 100vh; }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="brand-shared.jsx"></script>
+  <script type="text/babel" src="brand-identity.jsx"></script>
+  <script type="text/babel" src="brand-system.jsx"></script>
+  <script type="text/babel" src="brand-applications.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      return (
+        <DesignCanvas title="Frezze — System Marki" subtitle="Frezowane panele ścienne · MMXXVI">
+          <DCSection id="lang" title="01 · Język marki" subtitle="Pozycjonowanie i filary językowe">
+            <DCArtboard id="manifest" label="Cover · Manifest" width={1400} height={900}>
+              <ManifestoBoard />
+            </DCArtboard>
+            <DCArtboard id="pillars" label="Filary · DNA" width={1400} height={900}>
+              <PillarsBoard />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="logo" title="02 · Logo" subtitle="Wordmark, konstrukcja, warianty">
+            <DCArtboard id="logo-primary" label="Wordmark · Primary" width={1300} height={800}>
+              <LogoPrimaryBoard />
+            </DCArtboard>
+            <DCArtboard id="logo-variants" label="Konstrukcja + Warianty" width={1300} height={900}>
+              <LogoVariantsBoard />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="system" title="03 · System" subtitle="Typografia, kolor, motyw, układ">
+            <DCArtboard id="type" label="Typografia" width={1500} height={1050}>
+              <TypographyBoard />
+            </DCArtboard>
+            <DCArtboard id="color" label="Paleta materiałowa" width={1500} height={950}>
+              <ColorBoard />
+            </DCArtboard>
+            <DCArtboard id="motif" label="Motyw · Stadion" width={1500} height={1000}>
+              <MotifBoard />
+            </DCArtboard>
+            <DCArtboard id="grid" label="Siatka · Kompozycja" width={1500} height={900}>
+              <GridBoard />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="apps" title="04 · Aplikacje" subtitle="Materiały marki w użyciu">
+            <DCArtboard id="card" label="Wizytówka · 2 strony" width={1100} height={620}>
+              <BusinessCardBoard />
+            </DCArtboard>
+            <DCArtboard id="lookbook" label="Lookbook · Rozkładówka" width={1700} height={1100}>
+              <LookbookBoard />
+            </DCArtboard>
+            <DCArtboard id="web" label="Web · Hero" width={1700} height={1000}>
+              <WebHeroBoard />
+            </DCArtboard>
+            <DCArtboard id="tag" label="Hang-tag · Próbnik" width={1000} height={700}>
+              <HangtagBoard />
+            </DCArtboard>
+            <DCArtboard id="spec" label="Karta techniczna · A4" width={1100} height={1450}>
+              <SpecSheetBoard />
+            </DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

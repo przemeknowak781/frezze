@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREZZE · Frezowane panele ścienne z orzecha</title>
+<meta name="description" content="Frezze to atelier frezowanych paneli ściennych z amerykańskiego orzecha. Wielkoformatowe panele CNC, siedem kolekcji i włoska szkoła detalu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Tenor+Sans&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/frezze.css">
+<style>
+  /* Mniejsze pionowe odstępy między sekcjami — tylko homepage */
+  body { --fz-section-y: clamp(28px, 3.4vw, 60px); }
+  .fz-home-cta-band { padding-top: clamp(40px, 5vw, 80px); padding-bottom: clamp(40px, 5vw, 80px); }
+  .fz-section__head { margin-bottom: 28px; }
+
+  /* ── Collezioni — kompaktowy układ na jeden ekran ────────── */
+  .fz-home-collections { padding-top: clamp(36px, 4vw, 64px); padding-bottom: clamp(36px, 4vw, 64px); }
+  .fz-home-collections .fz-section__head { margin-bottom: 22px; }
+  .fz-home-collections .fz-home-section-intro { margin-bottom: 28px; gap: clamp(20px, 4vw, 60px); }
+  .fz-home-collections .fz-home-section-intro h2 { font-size: clamp(30px, 3.6vw, 52px); }
+  .fz-home-collections .fz-home-section-intro .fz-lede { font-size: 16px; line-height: 1.5; }
+  .fz-home-collections .fz-home-tile { min-height: clamp(260px, 34vh, 380px); }
+  /* Concavo — obrót 90° wypełniający kafel bez czarnych pasów */
+  .fz-home-tile > span.fz-home-tile__viewport {
+    position: absolute;
+    inset: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+    container-type: size;
+    display: block;
+    z-index: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    text-shadow: none;
+  }
+  .fz-home-tile > span.fz-home-tile__viewport img.fz-home-tile__img--rotated {
+    position: absolute;
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 100cqh;
+    height: 100cqw;
+    object-fit: cover;
+    transform: translate(-50%, -50%) rotate(90deg);
+    filter: brightness(0.82);
+    transition: transform 0.55s ease, filter 0.55s ease;
+  }
+  .fz-home-tile:hover > span.fz-home-tile__viewport img.fz-home-tile__img--rotated {
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.025);
+    filter: brightness(0.96);
+  }
+
+  /* ── § Tavola dei campioni — kuratorska prezentacja kolekcji ────── */
+  .fz-home-tavola {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      linear-gradient(180deg, rgba(7, 5, 4, 0.96) 0%, rgba(22, 13, 9, 0.98) 56%, rgba(41, 24, 16, 0.94) 100%),
+      url("assets/collections/stadio/stadio-arcata-densa.png") center / cover;
+    color: var(--fz-calce);
+    padding-top: clamp(64px, 7vw, 110px);
+    padding-bottom: clamp(72px, 9vw, 140px);
+  }
+  .fz-home-tavola::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(90deg, rgba(232, 192, 116, 0.08) 0 1px, transparent 1px 100%),
+      linear-gradient(180deg, rgba(242, 236, 224, 0.05) 0 1px, transparent 1px 100%);
+    background-size: 25% 100%, 100% 33.333%;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .fz-home-tavola::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 0;
+    height: 38%;
+    background: linear-gradient(180deg, rgba(7,5,4,0), rgba(7,5,4,0.78));
+    pointer-events: none;
+  }
+  .fz-home-tavola .fz-section__head { border-bottom: 1px solid rgba(232, 192, 116, 0.18); padding-bottom: 22px; }
+  .fz-home-tavola .fz-eyebrow { color: var(--fz-ottone-bright); opacity: 0.9; }
+  .fz-home-tavola .fz-mono { color: rgba(232, 192, 116, 0.65); }
+  .fz-home-tavola > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .fz-tavola-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
+    gap: clamp(34px, 6vw, 92px);
+    align-items: end;
+    margin: clamp(34px, 5vw, 72px) 0 clamp(38px, 6vw, 82px);
+  }
+  .fz-tavola-copy {
+    max-width: 820px;
+  }
+  .fz-tavola-intro__title {
+    font-size: clamp(34px, 3.4vw, 60px);
+    line-height: 1.04;
+    letter-spacing: 0.015em;
+    color: var(--fz-calce);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .fz-tavola-intro__title .fz-title-line {
+    display: block;
+  }
+  .fz-tavola-intro__title em {
+    color: var(--fz-ottone-bright);
+  }
+  .fz-tavola-intro__lede {
+    font-size: clamp(19px, 2vw, 28px);
+    line-height: 1.35;
+    color: rgba(242, 236, 224, 0.84);
+    margin: 26px 0 0;
+    max-width: 30ch;
+  }
+  .fz-tavola-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: clamp(30px, 4vw, 54px);
+    border-top: 0.5px solid rgba(232, 192, 116, 0.42);
+    border-bottom: 0.5px solid rgba(242, 236, 224, 0.16);
+  }
+  .fz-tavola-stats div {
+    padding: 18px 20px 18px 0;
+    border-right: 0.5px solid rgba(242, 236, 224, 0.12);
+  }
+  .fz-tavola-stats div + div {
+    padding-left: 20px;
+  }
+  .fz-tavola-stats div:last-child {
+    border-right: 0;
+  }
+  .fz-tavola-stats strong {
+    display: block;
+    font-size: clamp(28px, 3vw, 48px);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--fz-ottone-bright);
+  }
+  .fz-tavola-stats span {
+    display: block;
+    margin-top: 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(242, 236, 224, 0.6);
+  }
+  .fz-tavola-link {
+    margin-top: 30px;
+    color: var(--fz-calce);
+  }
+  .fz-tavola-feature {
+    display: block;
+    position: relative;
+    min-height: clamp(420px, 46vw, 660px);
+    margin: 0;
+    overflow: hidden;
+    background: var(--fz-onice);
+    border-top: 1px solid rgba(232, 192, 116, 0.58);
+  }
+  .fz-tavola-feature img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.96) contrast(1.05) brightness(0.9);
+    transition: transform 1.2s cubic-bezier(.4,0,.2,1);
+  }
+  .fz-tavola-feature:hover img {
+    transform: scale(1.025);
+  }
+  .fz-tavola-feature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(7,5,4,0.04) 0%, rgba(7,5,4,0.1) 42%, rgba(7,5,4,0.86) 100%),
+      linear-gradient(90deg, rgba(7,5,4,0.52) 0%, rgba(7,5,4,0) 62%);
+  }
+  .fz-tavola-feature__caption {
+    position: absolute;
+    z-index: 2;
+    left: clamp(22px, 4vw, 46px);
+    right: clamp(22px, 4vw, 46px);
+    bottom: clamp(22px, 4vw, 42px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+    align-items: end;
+    color: var(--fz-calce);
+  }
+  .fz-tavola-feature__title {
+    display: block;
+    font-size: clamp(28px, 4vw, 58px);
+    line-height: 0.96;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .fz-tavola-feature__meta {
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    line-height: 1.55;
+    text-transform: uppercase;
+    color: rgba(232, 192, 116, 0.82);
+  }
+  .fz-tavola-feature__mark {
+    width: 48px;
+    height: 118px;
+    border: 1px solid rgba(232, 192, 116, 0.86);
+    border-radius: 24px;
+  }
+  .fz-tavola-divider {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 26px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(232, 192, 116, 0.72);
+  }
+  .fz-tavola-divider::before,
+  .fz-tavola-divider::after {
+    content: "";
+    height: 0.5px;
+    background: rgba(232, 192, 116, 0.28);
+  }
+
+  .fz-tavola-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-flow: row dense;
+    gap: 10px;
+  }
+  .fz-tavola-grid.is-collapsed > .fz-plate:nth-child(n+13) { display: none; }
+  .fz-tavola-grid:not(.is-collapsed) > .fz-plate:nth-child(n+13) {
+    animation: fz-plate-reveal 700ms cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes fz-plate-reveal {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fz-tavola-expand {
+    margin-top: clamp(28px, 3.4vw, 48px);
+    padding-top: clamp(22px, 2.6vw, 36px);
+    border-top: 0.5px solid rgba(232, 192, 116, 0.22);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+  .fz-tavola-expand::before,
+  .fz-tavola-expand::after {
+    content: "";
+    height: 0.5px;
+    background: rgba(232, 192, 116, 0.18);
+  }
+  .fz-tavola-expand__count {
+    grid-column: 1 / 2;
+    grid-row: 1;
+    justify-self: start;
+    font-family: var(--fz-mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(232, 192, 116, 0.6);
+  }
+  .fz-tavola-expand button {
+    grid-column: 2 / 3;
+    grid-row: 1;
+    background: none;
+    border: 0.5px solid rgba(232, 192, 116, 0.42);
+    padding: 14px 26px;
+    cursor: pointer;
+    color: var(--fz-calce);
+    font-family: var(--fz-caps);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 320ms ease, color 320ms ease, background 320ms ease;
+  }
+  .fz-tavola-expand button:hover {
+    border-color: var(--fz-ottone-bright);
+    color: var(--fz-ottone-bright);
+    background: rgba(232, 192, 116, 0.04);
+  }
+  .fz-tavola-expand button .arrow {
+    display: inline-block;
+    transition: transform 380ms ease;
+  }
+  .fz-tavola-expand[data-state="open"] button .arrow {
+    transform: rotate(180deg);
+  }
+  @media (max-width: 720px) {
+    .fz-tavola-expand { grid-template-columns: 1fr; }
+    .fz-tavola-expand::before, .fz-tavola-expand::after { display: none; }
+    .fz-tavola-expand__count, .fz-tavola-expand button { grid-column: 1; justify-self: center; }
+  }
+
+  .fz-plate {
+    position: relative;
+    grid-column: span 3;
+    min-height: clamp(360px, 34vw, 520px);
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    overflow: hidden;
+    color: var(--fz-calce);
+    background: rgba(242, 236, 224, 0.045);
+    border-top: 0.5px solid rgba(232, 192, 116, 0.42);
+    border-bottom: 0.5px solid rgba(242, 236, 224, 0.1);
+    transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+  }
+  .fz-plate--wide { grid-column: span 4; }
+  .fz-plate--slim { grid-column: span 2; }
+  .fz-plate:hover {
+    background: rgba(242, 236, 224, 0.075);
+    border-top-color: rgba(232, 192, 116, 0.76);
+    transform: translateY(-4px);
+  }
+  .fz-plate__num {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    left: 18px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--fz-ottone-bright);
+    letter-spacing: 0.02em;
+    text-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+  .fz-plate__img {
+    display: block;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--fz-onice);
+    min-height: 0;
+  }
+  .fz-plate__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(.4,0,.2,1);
+    filter: brightness(0.9) saturate(0.96);
+  }
+  .fz-plate__img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7,5,4,0.06) 0%, rgba(7,5,4,0.1) 44%, rgba(7,5,4,0.72) 100%);
+  }
+  .fz-plate:hover .fz-plate__img img { transform: scale(1.03); }
+  .fz-plate__meta {
+    padding: 18px 18px 20px;
+  }
+  .fz-plate__name {
+    display: block;
+    font-size: clamp(18px, 1.55vw, 25px);
+    line-height: 1.05;
+    letter-spacing: 0.06em;
+    color: var(--fz-calce);
+    text-transform: uppercase;
+  }
+  .fz-plate__caption {
+    display: block;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    line-height: 1.55;
+    text-transform: uppercase;
+    color: var(--fz-ottone-bright);
+    opacity: 0.75;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 1100px) {
+    .fz-tavola-showcase { grid-template-columns: 1fr; }
+    .fz-tavola-grid { grid-template-columns: repeat(6, 1fr); }
+    .fz-plate,
+    .fz-plate--wide,
+    .fz-plate--slim { grid-column: span 3; }
+  }
+  @media (max-width: 720px) {
+    .fz-tavola-intro__title {
+      font-size: clamp(32px, 10.5vw, 48px);
+    }
+    .fz-tavola-stats { grid-template-columns: 1fr; }
+    .fz-tavola-stats div,
+    .fz-tavola-stats div + div {
+      padding: 16px 0;
+      border-right: 0;
+      border-top: 0.5px solid rgba(242, 236, 224, 0.12);
+    }
+    .fz-tavola-stats div:first-child { border-top: 0; }
+    .fz-tavola-feature { min-height: 430px; }
+    .fz-tavola-feature__caption { grid-template-columns: 1fr; }
+    .fz-tavola-feature__mark { display: none; }
+    .fz-tavola-grid { grid-template-columns: 1fr; }
+    .fz-plate,
+    .fz-plate--wide,
+    .fz-plate--slim {
+      grid-column: 1 / -1;
+      min-height: 410px;
+    }
+  }
+
+  .fz-home-hero { --fz-hero-bg: url("assets/collections/stadio/stadio-arcata-densa.png"); }
+  .fz-home-hero::before { background-image: var(--fz-hero-bg) !important; transition: background-image 1100ms ease; }
+  .fz-hero-layer {
+    will-change: opacity, transform;
+    opacity: 0;
+    z-index: 0;
+    transition: opacity 2800ms cubic-bezier(.4,.0,.2,1);
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.08);
+    object-position: center;
+  }
+  .fz-hero-layer--on {
+    opacity: 1;
+    animation: fz-hero-zoom 22000ms cubic-bezier(.22,.61,.36,1) forwards;
+  }
+  @keyframes fz-hero-zoom {
+    from { transform: translate(-50%, -50%) rotate(90deg) scale(1.0); }
+    to   { transform: translate(-50%, -50%) rotate(90deg) scale(1.08); }
+  }
+  .fz-home-hero__shade { z-index: 2 !important; }
+  .fz-home-hero::before { transition: background-image 2800ms ease; }
+
+  /* Per-text fade: tabelka stoi, zmienia się tylko zawartość komórek */
+  .fz-hero-val {
+    display: inline-block;
+    transition: opacity 560ms ease, transform 560ms cubic-bezier(.4,.0,.2,1), filter 560ms ease;
+    will-change: opacity, transform;
+  }
+  .fz-hero-val.is-changing {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+</style>
+</head>
+<body>
+
+<nav class="fz-nav fz-nav--dark">
+  <a href="index.html" class="fz-nav__brand">FREZZE</a>
+  <div class="fz-nav__links">
+    <a href="collezioni.html">Kolekcje</a>
+    <a href="atelier.html">Atelier</a>
+    <a href="processo.html">Proces</a>
+    <a href="contatto.html">Kontakt</a>
+  </div>
+  <div class="fz-nav__meta">MMXXVI · Vol. I</div>
+</nav>
+
+<header class="fz-home-hero">
+  <img id="fz-hero-img-a" class="fz-home-hero__image fz-home-hero__image--rotated fz-hero-layer fz-hero-layer--on" src="assets/collections/stadio/stadio-arcata-densa.png" alt="Panel Stadio Arcata Densa obrócony jako tło hero" fetchpriority="high">
+  <img id="fz-hero-img-b" class="fz-home-hero__image fz-home-hero__image--rotated fz-hero-layer" src="assets/collections/mare/mare-kanagawa.png" alt="" aria-hidden="true">
+  <div class="fz-home-hero__shade"></div>
+
+  <div class="fz-home-hero__inner">
+    <div class="fz-home-hero__topline">
+      <span>Atelier paneli ściennych</span>
+      <span>Warszawa / Mediolan</span>
+    </div>
+
+    <div class="fz-home-hero__content">
+      <p class="fz-eyebrow"><span class="fz-hero-val" id="fz-hero-eyebrow">§ Stadio · Noce Canaletto · CNC</span></p>
+      <h1 class="fz-home-hero__title">FREZZE</h1>
+      <p class="fz-home-hero__lede">
+        Frezowane panele ścienne z amerykańskiego orzecha. Projektowane jak architektura, wykonywane jak mebel.
+      </p>
+      <div class="fz-home-hero__actions">
+        <a class="fz-cta" href="collezioni.html">Zobacz kolekcje <span class="fz-cta__arrow">→</span></a>
+        <a class="fz-cta" href="contatto.html">Umów próbki <span class="fz-cta__arrow">→</span></a>
+      </div>
+    </div>
+
+    <aside class="fz-home-hero__spec" id="fz-hero-spec" aria-label="Specyfikacja panelu">
+      <div class="fz-home-hero__spec-head"><span class="fz-hero-val" id="fz-hero-sku">FZ-STA-04</span></div>
+      <dl>
+        <div><dt>Kolekcja</dt><dd><span class="fz-hero-val" id="fz-hero-coll">Stadio</span></dd></div>
+        <div><dt>Wariant</dt><dd><span class="fz-hero-val" id="fz-hero-var">Arcata Densa</span></dd></div>
+        <div><dt>Format</dt><dd><span class="fz-hero-val" id="fz-hero-fmt">1200 × 2400 × 18 mm</span></dd></div>
+        <div><dt>Frez</dt><dd><span class="fz-hero-val" id="fz-hero-frez">R12 · 1.6 mm</span></dd></div>
+        <div><dt>Wykończenie</dt><dd><span class="fz-hero-val" id="fz-hero-fin">Olej mat 5°</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<script>
+(function(){
+  var slides = [
+    { img: 'assets/collections/stadio/stadio-arcata-densa.png',     alt: 'Panel Stadio Arcata Densa',  sku: 'FZ–STA–04', coll: 'Stadio',    variant: 'Arcata Densa', fmt: '1200 × 2400 × 18 mm', frez: 'R12 · 1.6 mm', fin: 'Olej mat 5°' },
+    { img: 'assets/collections/mare/mare-kanagawa.png',             alt: 'Panel Mare Kanagawa',        sku: 'FZ–MAR–01', coll: 'Mare',      variant: 'Kanagawa',     fmt: '1200 × 2400 × 18 mm', frez: 'R10 · 1.8 mm', fin: 'Olej mat 5°' },
+    { img: 'assets/collections/arcata/arcata-teatro.png',           alt: 'Panel Arcata Teatro',        sku: 'FZ–ARC–03', coll: 'Arcata',    variant: 'Teatro',       fmt: '1200 × 2400 × 18 mm', frez: 'R15 · 1.5 mm', fin: 'Olej mat 5°' },
+    { img: 'assets/collections/foglia/foglia-loto.png',             alt: 'Panel Foglia Loto',          sku: 'FZ–FOG–02', coll: 'Foglia',    variant: 'Loto',         fmt: '1200 × 1400 × 18 mm', frez: 'R6 · 1.2 mm',  fin: 'Olej mat 5°' },
+    { img: 'assets/collections/concavo/concavo-serpentina.jpg',     alt: 'Panel Concavo Serpentina',   sku: 'FZ–CON–01', coll: 'Concavo',   variant: 'Serpentina',   fmt: '1200 × 2400 × 18 mm', frez: 'R20 · 2.0 mm', fin: 'Olej mat 5°' },
+    { img: 'assets/collections/geometria/geometria-intreccio.png',  alt: 'Panel Geometria Intreccio',  sku: 'FZ–GEO–04', coll: 'Geometria', variant: 'Intreccio',    fmt: '1200 × 2400 × 18 mm', frez: 'R5 · 1.0 mm',  fin: 'Olej mat 5°' }
+  ];
+
+  var hero = document.querySelector('.fz-home-hero');
+  var layerA = document.getElementById('fz-hero-img-a');
+  var layerB = document.getElementById('fz-hero-img-b');
+  var vals = {
+    eb:  document.getElementById('fz-hero-eyebrow'),
+    sku: document.getElementById('fz-hero-sku'),
+    coll:document.getElementById('fz-hero-coll'),
+    vrt: document.getElementById('fz-hero-var'),
+    fmt: document.getElementById('fz-hero-fmt'),
+    frez:document.getElementById('fz-hero-frez'),
+    fin: document.getElementById('fz-hero-fin')
+  };
+
+  var i = 0;
+  var active = layerA;
+  var standby = layerB;
+
+  slides.forEach(function(s){ var p = new Image(); p.src = s.img; });
+
+  function animateVal(el, newText, delay){
+    setTimeout(function(){
+      el.classList.add('is-changing');
+      setTimeout(function(){
+        el.textContent = newText;
+        el.classList.remove('is-changing');
+      }, 560);
+    }, delay);
+  }
+
+  function applyText(s){
+    // każda wartość animuje się osobno, ze staggerem — tabelka stoi w miejscu
+    animateVal(vals.eb,  '§ ' + s.coll + ' · Noce Canaletto · CNC', 0);
+    animateVal(vals.sku, s.sku,    110);
+    animateVal(vals.coll, s.coll,  220);
+    animateVal(vals.vrt, s.variant,330);
+    animateVal(vals.fmt, s.fmt,    440);
+    animateVal(vals.frez, s.frez,  550);
+    animateVal(vals.fin, s.fin,    660);
+  }
+
+  function tick(){
+    i = (i + 1) % slides.length;
+    var s = slides[i];
+
+    standby.src = s.img;
+    standby.alt = s.alt;
+
+    var swap = function(){
+      hero.style.setProperty('--fz-hero-bg', 'url("' + s.img + '")');
+      standby.classList.add('fz-hero-layer--on');
+      active.classList.remove('fz-hero-layer--on');
+      var tmp = active; active = standby; standby = tmp;
+      applyText(s);
+    };
+
+    if (standby.complete && standby.naturalWidth) swap();
+    else standby.addEventListener('load', swap, { once: true });
+  }
+
+  setInterval(tick, 9500);
+})();
+</script>
+
+<main>
+  <section class="fz-section fz-home-collections">
+    <div class="fz-section__head">
+      <div class="fz-eyebrow">§ Collezioni</div>
+      <span></span>
+      <div class="fz-mono">01 / 05</div>
+    </div>
+
+    <div class="fz-home-section-intro">
+      <h2 class="fz-h1">Siedem rytmów frezu.</h2>
+      <p class="fz-lede">Każda kolekcja zaczyna się od jednego gestu: owalu, fali, łuku, kropli albo geometrii. Reszta jest skalą.</p>
+    </div>
+
+    <div class="fz-home-collection-grid">
+      <a class="fz-home-tile fz-home-tile--wide" href="collezioni/stadio.html">
+        <img src="assets/collections/stadio/stadio-pilastri.png" alt="Kolekcja Stadio, pionowe owalne moduły" loading="lazy">
+        <span>Stadio</span>
+      </a>
+      <a class="fz-home-tile" href="collezioni/onda.html">
+        <img src="assets/collections/onda/onda-monte.png" alt="Kolekcja Onda, frezowana fala" loading="lazy">
+        <span>Onda</span>
+      </a>
+      <a class="fz-home-tile" href="collezioni/mare.html">
+        <img src="assets/collections/mare/mare-kanagawa.png" alt="Kolekcja Mare, frez inspirowany falą" loading="lazy">
+        <span>Mare</span>
+      </a>
+      <a class="fz-home-tile" href="collezioni/arcata.html">
+        <img src="assets/collections/arcata/arcata-teatro.png" alt="Kolekcja Arcata, rytm łuków" loading="lazy">
+        <span>Arcata</span>
+      </a>
+      <a class="fz-home-tile" href="collezioni/foglia.html">
+        <img src="assets/collections/foglia/foglia-loto.png" alt="Kolekcja Foglia, organiczny frez liścia" loading="lazy">
+        <span>Foglia</span>
+      </a>
+      <a class="fz-home-tile" href="collezioni/concavo.html">
+        <span class="fz-home-tile__viewport">
+          <img class="fz-home-tile__img--rotated" src="assets/collections/concavo/concavo-serpentina.jpg" alt="Kolekcja Concavo, wklęsła serpentyna" loading="lazy">
+        </span>
+        <span>Concavo</span>
+      </a>
+      <a class="fz-home-tile fz-home-tile--long" href="collezioni/geometria.html">
+        <img src="assets/collections/geometria/geometria-esagono.png" alt="Kolekcja Geometria, frezowany sześciokąt" loading="lazy">
+        <span>Geometria</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="fz-section fz-section--calce fz-home-product">
+    <div class="fz-section__head">
+      <div class="fz-eyebrow">§ Prodotto</div>
+      <span></span>
+      <div class="fz-mono">02 / 05</div>
+    </div>
+
+    <div class="fz-home-product__grid">
+      <figure class="fz-home-product__primary">
+        <img src="assets/collections/interni/interno-intreccio-vertice.png" alt="Wizualizacja wnętrza z frezowaną ścianą — Intreccio Vertice" loading="lazy">
+        <figcaption class="fz-image-note">
+          <span>Intreccio Vertice</span>
+          <span>panel w skali wnętrza</span>
+        </figcaption>
+      </figure>
+
+      <div class="fz-home-product__copy">
+        <p class="fz-eyebrow">Powierzchnia przed słowem</p>
+        <h2 class="fz-h1">Panel, który buduje ścianę.</h2>
+        <p class="fz-lede">
+          Rysunek frezu nie jest dekoracją naklejoną na wnętrze. To rytm, który prowadzi światło, cień i skalę całego pomieszczenia.
+        </p>
+
+        <div class="fz-home-facts">
+          <div>
+            <span>01</span>
+            <strong>Wielki format</strong>
+            <p>Panele projektowane pod wymiar ściany, bez przypadkowego cięcia wzoru.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <strong>Kontrola frezu</strong>
+            <p>Promień, głębokość i przejście światła zapisane w karcie technicznej.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <strong>Ręczne wykończenie</strong>
+            <p>Olej matowy wydobywa usłojenie, nie tworząc lakierowej powłoki.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fz-section fz-home-tavola" aria-labelledby="fz-tavola-title">
+    <div class="fz-section__head">
+      <div class="fz-eyebrow">§ Tavola dei campioni</div>
+      <span></span>
+      <div class="fz-mono">XV · katalog wzorów</div>
+    </div>
+
+    <div class="fz-tavola-showcase">
+      <div class="fz-tavola-copy">
+        <h2 id="fz-tavola-title" class="fz-h1 fz-tavola-intro__title"><span class="fz-title-line">Frezowane panele ścienne</span><em class="fz-italic fz-title-line">w orzechu canaletto.</em></h2>
+        <p class="fz-lede fz-tavola-intro__lede">Katalog wzorów CNC z amerykańskiego orzecha — owal, fala, łuk, liść, geometria i linia wklęsła. Ręczne wykończenie olejem matowym, format do 2400 mm.</p>
+
+        <div class="fz-tavola-stats" aria-label="Dane kolekcji Frezze">
+          <div>
+            <strong class="fz-display">7</strong>
+            <span class="fz-mono">rodzin frezu</span>
+          </div>
+          <div>
+            <strong class="fz-display">36</strong>
+            <span class="fz-mono">wariantów w Vol. I</span>
+          </div>
+          <div>
+            <strong class="fz-display">01</strong>
+            <span class="fz-mono">język materiału</span>
+          </div>
+        </div>
+
+        <a class="fz-cta fz-tavola-link" href="collezioni.html">Zobacz pełną kolekcję <span class="fz-cta__arrow">→</span></a>
+      </div>
+
+      <a class="fz-tavola-feature" href="collezioni/stadio.html" aria-label="Zobacz kolekcję Stadio">
+        <img src="assets/collections/interni/interno-stadio-penthouse.png" alt="Penthouse z frezowaną ścianą kolekcji Stadio" loading="lazy">
+        <span class="fz-tavola-feature__caption">
+          <span>
+            <span class="fz-h3 fz-tavola-feature__title">Stadio Penthouse</span>
+            <span class="fz-mono fz-tavola-feature__meta">Noce Canaletto · światło boczne · rytm sygnaturowy</span>
+          </span>
+          <span class="fz-tavola-feature__mark" aria-hidden="true"></span>
+        </span>
+      </a>
+    </div>
+
+    <div class="fz-mono fz-tavola-divider"><span>Selezione Vol. I</span></div>
+
+    <div class="fz-tavola-grid is-collapsed" id="fz-tavola-grid">
+      <a class="fz-plate fz-plate--wide" href="collezioni/stadio.html">
+        <span class="fz-italic fz-plate__num">I</span>
+        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-pilastri.png" alt="Stadio Pilastri, pionowe owalne moduły" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Pilastri</span>
+          <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–04 · filary pionowe</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/onda.html">
+        <span class="fz-italic fz-plate__num">II</span>
+        <span class="fz-plate__img"><img src="assets/collections/onda/onda-soffio.png" alt="Onda Soffio, miękki falujący frez" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Soffio</span>
+          <span class="fz-mono fz-plate__caption">Onda · FZ–OND–03 · soft wave</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/foglia.html">
+        <span class="fz-italic fz-plate__num">III</span>
+        <span class="fz-plate__img"><img src="assets/collections/foglia/foglia-loto.png" alt="Foglia Loto, sześciopłatkowy frez organiczny" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Loto</span>
+          <span class="fz-mono fz-plate__caption">Foglia · FZ–FOG–02 · linia zamknięta</span>
+        </span>
+      </a>
+      <a class="fz-plate fz-plate--slim" href="collezioni/mare.html">
+        <span class="fz-italic fz-plate__num">IV</span>
+        <span class="fz-plate__img"><img src="assets/collections/mare/mare-kanagawa.png" alt="Mare Kanagawa, frezowana fala" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Kanagawa</span>
+          <span class="fz-mono fz-plate__caption">Mare · FZ–MAR–01 · figura fali</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/arcata.html">
+        <span class="fz-italic fz-plate__num">V</span>
+        <span class="fz-plate__img"><img src="assets/collections/arcata/arcata-teatro.png" alt="Arcata Teatro, rytm łuków" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Teatro</span>
+          <span class="fz-mono fz-plate__caption">Arcata · FZ–ARC–03 · łuk ostrołukowy</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/geometria.html">
+        <span class="fz-italic fz-plate__num">VI</span>
+        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-diamante.png" alt="Geometria Diamante, frez tangramu" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Diamante</span>
+          <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–02 · tangram</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/concavo.html">
+        <span class="fz-italic fz-plate__num">VII</span>
+        <span class="fz-plate__img"><img src="assets/collections/concavo/concavo-serpentina.jpg" alt="Concavo Serpentina, ciągła linia wklęsła" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Serpentina</span>
+          <span class="fz-mono fz-plate__caption">Concavo · FZ–CON–01 · 5 osi CNC</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/stadio.html">
+        <span class="fz-italic fz-plate__num">VIII</span>
+        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-composizione.png" alt="Stadio Composizione, mieszane skale owalu" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Composizione</span>
+          <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–07 · mieszane skale</span>
+        </span>
+      </a>
+      <a class="fz-plate fz-plate--slim" href="collezioni/stadio.html">
+        <span class="fz-italic fz-plate__num">IX</span>
+        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-eclissi.png" alt="Stadio Eclissi, owalna eklipsa frezowana" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Eclissi</span>
+          <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–05 · eklipsa owalna</span>
+        </span>
+      </a>
+      <a class="fz-plate fz-plate--wide" href="collezioni/onda.html">
+        <span class="fz-italic fz-plate__num">X</span>
+        <span class="fz-plate__img"><img src="assets/collections/onda/onda-monte.png" alt="Onda Monte, grzbiety fali frezowane" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Monte</span>
+          <span class="fz-mono fz-plate__caption">Onda · FZ–OND–02 · grzbiet fali</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/arcata.html">
+        <span class="fz-italic fz-plate__num">XI</span>
+        <span class="fz-plate__img"><img src="assets/collections/arcata/arcata-mista.png" alt="Arcata Mista, kompozycja łuków" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Mista</span>
+          <span class="fz-mono fz-plate__caption">Arcata · FZ–ARC–02 · łuki mieszane</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/foglia.html">
+        <span class="fz-italic fz-plate__num">XII</span>
+        <span class="fz-plate__img"><img src="assets/collections/foglia/foglia-goccia.png" alt="Foglia Goccia, frez kropli organicznej" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Goccia</span>
+          <span class="fz-mono fz-plate__caption">Foglia · FZ–FOG–01 · kropla zamknięta</span>
+        </span>
+      </a>
+      <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
+        <span class="fz-italic fz-plate__num">XIII</span>
+        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-chevron.png" alt="Geometria Chevron, jodełka frezowana" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Chevron</span>
+          <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–01 · jodełka</span>
+        </span>
+      </a>
+      <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
+        <span class="fz-italic fz-plate__num">XIV</span>
+        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-intreccio.png" alt="Geometria Intreccio, splot frezowany" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Intreccio</span>
+          <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–04 · splot</span>
+        </span>
+      </a>
+      <a class="fz-plate fz-plate--wide" href="collezioni/stadio.html">
+        <span class="fz-italic fz-plate__num">XV</span>
+        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-arcata-densa.png" alt="Stadio Arcata Densa, gęsty rytm owali" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Arcata Densa</span>
+          <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–06 · pole gęste</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="fz-tavola-expand" id="fz-tavola-expand" data-state="closed">
+      <span class="fz-tavola-expand__count">12 / 15 widocznych</span>
+      <button type="button" aria-controls="fz-tavola-grid" aria-expanded="false">
+        <span class="label">Rozwiń — poznaj wszystkie wzory</span>
+        <span class="arrow" aria-hidden="true">↓</span>
+      </button>
+    </div>
+  </section>
+
+  <script>
+  (function(){
+    var grid = document.getElementById('fz-tavola-grid');
+    var bar  = document.getElementById('fz-tavola-expand');
+    if (!grid || !bar) return;
+    var btn   = bar.querySelector('button');
+    var label = btn.querySelector('.label');
+    var count = bar.querySelector('.fz-tavola-expand__count');
+    var total = grid.querySelectorAll('.fz-plate').length;
+    var visible = 12;
+
+    function update(){
+      var open = !grid.classList.contains('is-collapsed');
+      bar.setAttribute('data-state', open ? 'open' : 'closed');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      label.textContent = open ? 'Zwiń katalog' : 'Rozwiń — poznaj wszystkie wzory';
+      count.textContent = open ? total + ' / ' + total + ' wzorów' : visible + ' / ' + total + ' widocznych';
+    }
+    btn.addEventListener('click', function(){
+      grid.classList.toggle('is-collapsed');
+      update();
+    });
+    update();
+  })();
+  </script>
+
+  <section class="fz-home-case" aria-labelledby="fz-case-title">
+    <div class="fz-home-case__inner">
+      <figure class="fz-home-case__media">
+        <img src="assets/collections/interni/interno-yacht-onda.png" alt="Wnętrze jachtu z panelami Onda na posadzce i zabudowie" loading="lazy">
+        <figcaption class="fz-mono fz-home-case__caption">
+          <span>Onda · Yacht</span>
+          <span>Noce Caldo · światło pośrednie</span>
+        </figcaption>
+      </figure>
+
+      <div class="fz-home-case__content">
+        <p class="fz-eyebrow">§ Applicazione</p>
+        <h2 id="fz-case-title" class="fz-h2">Skala, którą widać z dystansu.</h2>
+        <p class="fz-lede">
+          Ten sam rysunek pracuje inaczej pod dłonią, w świetle bocznym i w pełnym kadrze wnętrza. Dlatego układ frezu projektujemy jako powierzchnię, nie dekor.
+        </p>
+
+        <dl class="fz-home-case__spec">
+          <div>
+            <dt class="fz-mono">Kolekcja</dt>
+            <dd>Onda</dd>
+          </div>
+          <div>
+            <dt class="fz-mono">Zastosowanie</dt>
+            <dd>jacht · posadzka · zabudowa</dd>
+          </div>
+          <div>
+            <dt class="fz-mono">Efekt</dt>
+            <dd>ciągłość linii przez mebel i podłogę</dd>
+          </div>
+          <div>
+            <dt class="fz-mono">Światło</dt>
+            <dd>pośrednie · niska temperatura</dd>
+          </div>
+        </dl>
+
+        <a class="fz-cta fz-home-case__link" href="collezioni/onda.html">Zobacz Onda <span class="fz-cta__arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="fz-home-case__proofs" aria-label="Jak Frezze działa w skali wnętrza">
+      <article>
+        <span class="fz-mono">01 · Detal</span>
+        <strong class="fz-display">Pod dłonią</strong>
+        <p>Frez zostaje czytelny jako relief, nie jako nadruk ani płaski wzór.</p>
+      </article>
+      <article>
+        <span class="fz-mono">02 · Światło</span>
+        <strong class="fz-display">Po skosie</strong>
+        <p>Linia łapie cień na krawędziach, więc powierzchnia zmienia się w ruchu.</p>
+      </article>
+      <article>
+        <span class="fz-mono">03 · Wnętrze</span>
+        <strong class="fz-display">Z dystansu</strong>
+        <p>Rytm prowadzi oko przez całą realizację: posadzkę, ścianę i zabudowę.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="fz-section fz-section--calce">
+    <div class="fz-section__head">
+      <div class="fz-eyebrow">§ Processo</div>
+      <span></span>
+      <div class="fz-mono">03 / 05</div>
+    </div>
+
+    <div class="fz-home-section-intro">
+      <h2 class="fz-h1">Krótka droga od rysunku do ściany.</h2>
+      <p class="fz-lede">Strona główna pokazuje sedno. Pełny proces zostaje dla projektu, próbek i warsztatu.</p>
+    </div>
+
+    <div class="fz-home-process">
+      <article>
+        <img src="assets/collections/geometria/geometria-chevron.png" alt="Makieta frezu Geometria Chevron" loading="lazy">
+        <div>
+          <span class="fz-mono">01 · Disegno</span>
+          <h3 class="fz-h3">Rysunek 1:1</h3>
+          <p>Układ paneli powstaje pod konkretną ścianę, narożnik i linię światła.</p>
+        </div>
+      </article>
+      <article>
+        <img src="assets/panel-arches.jpg" alt="Zbliżenie frezowanego panelu z owalnym rytmem" loading="lazy">
+        <div>
+          <span class="fz-mono">02 · Fresatura</span>
+          <h3 class="fz-h3">Frez CNC</h3>
+          <p>Każda krzywizna ma promień, głębokość i tolerancję zapisane w dossier.</p>
+        </div>
+      </article>
+      <article>
+        <img src="assets/collections/interni/interno-stadio-salone.png" alt="Salon z panelami Stadio w tle" loading="lazy">
+        <div>
+          <span class="fz-mono">03 · Montaggio</span>
+          <h3 class="fz-h3">Montaż ściany</h3>
+          <p>Rysunek przechodzi przez łączenia paneli, żeby powierzchnia czytała się jako całość.</p>
+        </div>
+      </article>
+    </div>
+
+    <a class="fz-cta fz-home-process__link" href="processo.html">Zobacz proces <span class="fz-cta__arrow">→</span></a>
+  </section>
+
+  <section class="fz-section fz-section--dark fz-home-material">
+    <div class="fz-home-material__grid">
+      <div>
+        <p class="fz-eyebrow">§ Materia</p>
+        <h2 class="fz-h1">Orzech, cień, mosiądz.</h2>
+      </div>
+      <div>
+        <p class="fz-lede">
+          DNA marki jest oszczędne: ciemny orzech, kamienny oddech, cienka linia mosiądzu i znak stadionu. Nic więcej nie konkuruje z powierzchnią.
+        </p>
+        <div class="fz-home-palette" aria-label="Paleta Frezze">
+          <span style="background:#160d09"></span>
+          <span style="background:#291810"></span>
+          <span style="background:#4a2a1a"></span>
+          <span style="background:#d6c4a0"></span>
+          <span style="background:#f2ece0"></span>
+          <span style="background:#a37f30"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fz-home-cta-band">
+    <div>
+      <p class="fz-eyebrow">§ Campioni</p>
+      <h2 class="fz-h1">Zacznij od próbki w świetle własnego wnętrza.</h2>
+    </div>
+    <a class="fz-cta" href="contatto.html">Kontakt z atelier <span class="fz-cta__arrow">→</span></a>
+  </section>
+</main>
+
+<footer class="fz-footer">
+  <div class="fz-footer__inner">
+    <div>
+      <div class="fz-wordmark" style="font-size: 30px;">FREZZE</div>
+      <div class="fz-mono" style="margin-top: 18px; color: rgba(232,192,116,0.7);">Atelier Frezowanych Paneli · MMXXVI · Vol. I</div>
+      <p style="font-family: var(--fz-editorial); font-style: italic; font-weight: 300; font-size: 18px; line-height: 1.55; color: rgba(242,236,224,0.75); margin: 32px 0 0; max-width: 36ch;">
+        Marka, która pozwala materiałowi mówić pierwszemu.
+      </p>
+    </div>
+    <div>
+      <h4>Kolekcje</h4>
+      <ul>
+        <li><a href="collezioni/stadio.html">Stadio</a></li>
+        <li><a href="collezioni/onda.html">Onda</a></li>
+        <li><a href="collezioni/mare.html">Mare</a></li>
+        <li><a href="collezioni/arcata.html">Arcata</a></li>
+        <li><a href="collezioni/foglia.html">Foglia</a></li>
+        <li><a href="collezioni/concavo.html">Concavo</a></li>
+        <li><a href="collezioni/geometria.html">Geometria</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Atelier</h4>
+      <ul>
+        <li><a href="atelier.html">O atelier</a></li>
+        <li><a href="processo.html">Proces</a></li>
+        <li><a href="contatto.html">Kontakt</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <ul style="font-family: var(--fz-mono); font-size: 13px; letter-spacing: 0.04em;">
+        <li>ul. Mokotowska 12<br>00-561 Warszawa</li>
+        <li style="margin-top: 14px;">Via Solferino 11<br>20121 Milano</li>
+        <li style="margin-top: 14px;"><a href="mailto:atelier@frezze.com">atelier@frezze.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fz-footer__sub">
+    <span>© MMXXVI Atelier Frezze</span>
+    <span>Zaprojektowano w Mediolanie · Wykonano w Warszawie</span>
+  </div>
+</footer>
+
+</body>
+</html>
