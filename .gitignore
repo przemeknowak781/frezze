@@ -19,3 +19,6 @@ desktop.ini
 # Wewnętrzne (gdyby się pojawiły)
 .claude/
 node_modules/
+
+# Design tools state
+.design-canvas.state.json

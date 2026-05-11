@@ -12,7 +12,6 @@
 <style>
   /* Mniejsze pionowe odstępy między sekcjami — tylko homepage */
   body { --fz-section-y: clamp(28px, 3.4vw, 60px); }
-  .fz-home-cta-band { padding-top: clamp(40px, 5vw, 80px); padding-bottom: clamp(40px, 5vw, 80px); }
   .fz-section__head { margin-bottom: 28px; }
 
   /* ── Collezioni — kompaktowy układ na jeden ekran ────────── */
@@ -22,6 +21,30 @@
   .fz-home-collections .fz-home-section-intro h2 { font-size: clamp(30px, 3.6vw, 52px); }
   .fz-home-collections .fz-home-section-intro .fz-lede { font-size: 16px; line-height: 1.5; }
   .fz-home-collections .fz-home-tile { min-height: clamp(260px, 34vh, 380px); }
+  .fz-home-tile img.fz-home-tile__hover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.5s ease-in-out, transform 3.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 1;
+    filter: brightness(0.65) saturate(0.92);
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+  .fz-home-tile:hover img.fz-home-tile__hover-img {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+  .fz-home-tile > img:not(.fz-home-tile__hover-img) {
+    transition: transform 3.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 1.5s ease-in-out;
+  }
+  .fz-home-tile:hover > img:not(.fz-home-tile__hover-img) {
+    transform: scale(1.035);
+  }
   /* Concavo — obrót 90° wypełniający kafel bez czarnych pasów */
   .fz-home-tile > span.fz-home-tile__viewport {
     position: absolute;
@@ -466,7 +489,7 @@
 <body>
 
 <nav class="fz-nav fz-nav--dark">
-  <a href="index.html" class="fz-nav__brand">FREZZE</a>
+  <a href="index.html" class="fz-nav__brand" aria-label="Frezze · strona główna"><span class="fz-mark"><span class="fz-mark__stadium" aria-hidden="true"></span><span class="fz-mark__letter">F</span></span></a>
   <div class="fz-nav__links">
     <a href="collezioni.html">Kolekcje</a>
     <a href="atelier.html">Atelier</a>
@@ -602,32 +625,39 @@
     <div class="fz-home-collection-grid">
       <a class="fz-home-tile fz-home-tile--wide" href="collezioni/stadio.html">
         <img src="assets/collections/stadio/stadio-pilastri.png" alt="Kolekcja Stadio, pionowe owalne moduły" loading="lazy">
+        <img src="assets/collections/interni/hover-stadio.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Stadio</span>
       </a>
       <a class="fz-home-tile" href="collezioni/onda.html">
         <img src="assets/collections/onda/onda-monte.png" alt="Kolekcja Onda, frezowana fala" loading="lazy">
+        <img src="assets/collections/interni/hover-onda.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Onda</span>
       </a>
       <a class="fz-home-tile" href="collezioni/mare.html">
         <img src="assets/collections/mare/mare-kanagawa.png" alt="Kolekcja Mare, frez inspirowany falą" loading="lazy">
+        <img src="assets/collections/interni/hover-mare.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Mare</span>
       </a>
       <a class="fz-home-tile" href="collezioni/arcata.html">
         <img src="assets/collections/arcata/arcata-teatro.png" alt="Kolekcja Arcata, rytm łuków" loading="lazy">
+        <img src="assets/collections/interni/hover-arcata.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Arcata</span>
       </a>
       <a class="fz-home-tile" href="collezioni/foglia.html">
         <img src="assets/collections/foglia/foglia-loto.png" alt="Kolekcja Foglia, organiczny frez liścia" loading="lazy">
+        <img src="assets/collections/interni/interno-citta-loft.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Foglia</span>
       </a>
       <a class="fz-home-tile" href="collezioni/concavo.html">
         <span class="fz-home-tile__viewport">
           <img class="fz-home-tile__img--rotated" src="assets/collections/concavo/concavo-serpentina.jpg" alt="Kolekcja Concavo, wklęsła serpentyna" loading="lazy">
         </span>
+        <img src="assets/collections/interni/interno-concavo-loft.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Concavo</span>
       </a>
       <a class="fz-home-tile fz-home-tile--long" href="collezioni/geometria.html">
         <img src="assets/collections/geometria/geometria-esagono.png" alt="Kolekcja Geometria, frezowany sześciokąt" loading="lazy">
+        <img src="assets/collections/interni/interno-intreccio-vertice.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Geometria</span>
       </a>
     </div>
@@ -681,7 +711,7 @@
     <div class="fz-section__head">
       <div class="fz-eyebrow">§ Tavola dei campioni</div>
       <span></span>
-      <div class="fz-mono">XV · katalog wzorów</div>
+      <div class="fz-mono">XXVI · katalog wzorów</div>
     </div>
 
     <div class="fz-tavola-showcase">
@@ -695,7 +725,7 @@
             <span class="fz-mono">rodzin frezu</span>
           </div>
           <div>
-            <strong class="fz-display">36</strong>
+            <strong class="fz-display">26</strong>
             <span class="fz-mono">wariantów w Vol. I</span>
           </div>
           <div>
@@ -842,6 +872,94 @@
           <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–06 · pole gęste</span>
         </span>
       </a>
+      <a class="fz-plate" href="collezioni/stadio.html">
+        <span class="fz-italic fz-plate__num">XVI</span>
+        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-corpo.png" alt="Stadio Corpo, pełny owal frezowany 240 mm" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Corpo</span>
+          <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–01 · korpus 240 mm</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/stadio.html">
+        <span class="fz-italic fz-plate__num">XVII</span>
+        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-minuto.png" alt="Stadio Minuto, gęsty pinstripe" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Minuto</span>
+          <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–02 · pinstripe gęsty</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/stadio.html">
+        <span class="fz-italic fz-plate__num">XVIII</span>
+        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-lungo.jpg" alt="Stadio Lungo, długi owal" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Lungo</span>
+          <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–03 · długi owal</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/stadio.html">
+        <span class="fz-italic fz-plate__num">XIX</span>
+        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-miniatura.jpg" alt="Stadio Miniatura, owal 14 mm" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Miniatura</span>
+          <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–08 · owal 14 mm</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/arcata.html">
+        <span class="fz-italic fz-plate__num">XX</span>
+        <span class="fz-plate__img"><img src="assets/collections/arcata/arcata-squama.jpg" alt="Arcata Squama, łuska rybia frezowana" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Squama</span>
+          <span class="fz-mono fz-plate__caption">Arcata · FZ–ARC–01 · łuska</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/onda.html">
+        <span class="fz-italic fz-plate__num">XXI</span>
+        <span class="fz-plate__img"><img src="assets/collections/onda/onda-pilastro.jpg" alt="Onda Pilastro, fala szpaltowa" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Pilastro</span>
+          <span class="fz-mono fz-plate__caption">Onda · FZ–OND–01 · szpaltowa</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/mare.html">
+        <span class="fz-italic fz-plate__num">XXII</span>
+        <span class="fz-plate__img"><img src="assets/collections/mare/mare-tempesta.png" alt="Mare Tempesta, sztorm w drewnie" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Tempesta</span>
+          <span class="fz-mono fz-plate__caption">Mare · FZ–MAR–02 · sztorm</span>
+        </span>
+      </a>
+      <a class="fz-plate" href="collezioni/mare.html">
+        <span class="fz-italic fz-plate__num">XXIII</span>
+        <span class="fz-plate__img"><img src="assets/collections/mare/mare-vortice.png" alt="Mare Vortice, wir koncentryczny" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Vortice</span>
+          <span class="fz-mono fz-plate__caption">Mare · FZ–MAR–03 · wir</span>
+        </span>
+      </a>
+      <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
+        <span class="fz-italic fz-plate__num">XXIV</span>
+        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-esagono.png" alt="Geometria Esagono, sześciokątna mozaika" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Esagono</span>
+          <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–03 · sześciokąt</span>
+        </span>
+      </a>
+      <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
+        <span class="fz-italic fz-plate__num">XXV</span>
+        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-eclissi.png" alt="Geometria Eclissi, pozioma eklipsa" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Eclissi</span>
+          <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–05 · eklipsa pozioma</span>
+        </span>
+      </a>
+      <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
+        <span class="fz-italic fz-plate__num">XXVI</span>
+        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-luna.png" alt="Geometria Luna, frez fazy księżyca" loading="lazy"></span>
+        <span class="fz-plate__meta">
+          <span class="fz-display fz-plate__name">Luna</span>
+          <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–06 · księżyc</span>
+        </span>
+      </a>
     </div>
 
     <div class="fz-tavola-expand" id="fz-tavola-expand" data-state="closed">
@@ -938,76 +1056,100 @@
     </div>
   </section>
 
-  <section class="fz-section fz-section--calce">
+  <section class="fz-section fz-section--calce fz-home-process-section" aria-labelledby="fz-process-title">
     <div class="fz-section__head">
       <div class="fz-eyebrow">§ Processo</div>
       <span></span>
       <div class="fz-mono">03 / 05</div>
     </div>
 
-    <div class="fz-home-section-intro">
-      <h2 class="fz-h1">Krótka droga od rysunku do ściany.</h2>
-      <p class="fz-lede">Strona główna pokazuje sedno. Pełny proces zostaje dla projektu, próbek i warsztatu.</p>
+    <div class="fz-home-process-intro">
+      <div>
+        <p class="fz-eyebrow">Od makiety do montażu</p>
+        <h2 id="fz-process-title" class="fz-h2">Proces, który pilnuje rytmu.</h2>
+      </div>
+      <div>
+        <p class="fz-lede">Na stronie głównej zostaje skrót: trzy decyzje, które chronią rysunek frezu przed przypadkiem wymiaru, światła i montażu.</p>
+        <a class="fz-cta fz-home-process__link" href="processo.html">Zobacz pełny proces <span class="fz-cta__arrow">→</span></a>
+      </div>
     </div>
 
     <div class="fz-home-process">
-      <article>
-        <img src="assets/collections/geometria/geometria-chevron.png" alt="Makieta frezu Geometria Chevron" loading="lazy">
-        <div>
-          <span class="fz-mono">01 · Disegno</span>
+      <figure class="fz-home-process__visual">
+        <img src="assets/collections/interni/interno-stadio-salone.png" alt="Salon z panelami Stadio i ciągłym rytmem frezu" loading="lazy">
+        <figcaption class="fz-mono">
+          <span>Montaggio · Stadio</span>
+          <span>rysunek prowadzony przez łączenia paneli</span>
+        </figcaption>
+      </figure>
+
+      <div class="fz-home-process__steps">
+        <article>
+          <span class="fz-display fz-home-process__num">01</span>
+          <div>
+            <span class="fz-mono">Disegno</span>
           <h3 class="fz-h3">Rysunek 1:1</h3>
           <p>Układ paneli powstaje pod konkretną ścianę, narożnik i linię światła.</p>
+            <span class="fz-mono fz-home-process__result">Rezultat · mapa ściany</span>
         </div>
       </article>
-      <article>
-        <img src="assets/panel-arches.jpg" alt="Zbliżenie frezowanego panelu z owalnym rytmem" loading="lazy">
-        <div>
-          <span class="fz-mono">02 · Fresatura</span>
+        <article>
+          <span class="fz-display fz-home-process__num">02</span>
+          <div>
+            <span class="fz-mono">Fresatura</span>
           <h3 class="fz-h3">Frez CNC</h3>
           <p>Każda krzywizna ma promień, głębokość i tolerancję zapisane w dossier.</p>
+            <span class="fz-mono fz-home-process__result">Rezultat · panel surowy</span>
         </div>
       </article>
-      <article>
-        <img src="assets/collections/interni/interno-stadio-salone.png" alt="Salon z panelami Stadio w tle" loading="lazy">
-        <div>
-          <span class="fz-mono">03 · Montaggio</span>
+        <article>
+          <span class="fz-display fz-home-process__num">03</span>
+          <div>
+            <span class="fz-mono">Montaggio</span>
           <h3 class="fz-h3">Montaż ściany</h3>
           <p>Rysunek przechodzi przez łączenia paneli, żeby powierzchnia czytała się jako całość.</p>
+            <span class="fz-mono fz-home-process__result">Rezultat · jedna powierzchnia</span>
         </div>
       </article>
-    </div>
-
-    <a class="fz-cta fz-home-process__link" href="processo.html">Zobacz proces <span class="fz-cta__arrow">→</span></a>
-  </section>
-
-  <section class="fz-section fz-section--dark fz-home-material">
-    <div class="fz-home-material__grid">
-      <div>
-        <p class="fz-eyebrow">§ Materia</p>
-        <h2 class="fz-h1">Orzech, cień, mosiądz.</h2>
-      </div>
-      <div>
-        <p class="fz-lede">
-          DNA marki jest oszczędne: ciemny orzech, kamienny oddech, cienka linia mosiądzu i znak stadionu. Nic więcej nie konkuruje z powierzchnią.
-        </p>
-        <div class="fz-home-palette" aria-label="Paleta Frezze">
-          <span style="background:#160d09"></span>
-          <span style="background:#291810"></span>
-          <span style="background:#4a2a1a"></span>
-          <span style="background:#d6c4a0"></span>
-          <span style="background:#f2ece0"></span>
-          <span style="background:#a37f30"></span>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="fz-home-cta-band">
-    <div>
+  <section class="fz-home-cta-band" aria-labelledby="fz-samples-title">
+    <div class="fz-home-cta-band__copy">
       <p class="fz-eyebrow">§ Campioni</p>
-      <h2 class="fz-h1">Zacznij od próbki w świetle własnego wnętrza.</h2>
+      <h2 id="fz-samples-title" class="fz-h2">Zobacz frez w świetle własnego wnętrza.</h2>
+      <p class="fz-lede">Próbka nie jest gadżetem. To mały fragment decyzji: drewno, głębokość frezu i olej sprawdzone tam, gdzie panel ma pracować.</p>
+      <a class="fz-cta" href="contatto.html">Zamów zestaw próbek <span class="fz-cta__arrow">→</span></a>
     </div>
-    <a class="fz-cta" href="contatto.html">Kontakt z atelier <span class="fz-cta__arrow">→</span></a>
+
+    <div class="fz-home-samples" aria-label="Zestaw próbek Frezze">
+      <figure class="fz-home-samples__image">
+        <img src="assets/collections/stadio/stadio-miniatura.jpg" alt="Próbka frezowanego panelu Stadio Miniatura w orzechu" loading="lazy">
+        <figcaption class="fz-mono">
+          <span>Noce Canaletto</span>
+          <span>olej mat · frez CNC</span>
+        </figcaption>
+      </figure>
+
+      <div class="fz-home-samples__items">
+        <article>
+          <span class="fz-mono">01</span>
+          <strong class="fz-display">Faktura</strong>
+          <p>Relief widoczny pod palcem i w świetle bocznym.</p>
+        </article>
+        <article>
+          <span class="fz-mono">02</span>
+          <strong class="fz-display">Olej</strong>
+          <p>Matowa powłoka pokazuje usłojenie bez lakierowego połysku.</p>
+        </article>
+        <article>
+          <span class="fz-mono">03</span>
+          <strong class="fz-display">Skala</strong>
+          <p>Próbka pomaga ocenić rytm przed decyzją o całej ścianie.</p>
+        </article>
+      </div>
+    </div>
   </section>
 </main>
 

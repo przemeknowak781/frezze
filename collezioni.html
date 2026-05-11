@@ -4,15 +4,321 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kolekcje · FREZZE · Atelier Frezowanych Paneli</title>
+<meta name="description" content="Siedem rodzin frezowanych paneli ściennych Frezze — Stadio, Onda, Mare, Arcata, Foglia, Concavo, Geometria. Katalog wzorów CNC w orzechu canaletto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Tenor+Sans&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/frezze.css">
+<style>
+  /* ── Intro ────────────────────────────────────────────────── */
+  .fz-coll-intro {
+    background: var(--fz-parchment);
+    padding: clamp(48px, 6vw, 96px) var(--fz-gutter) clamp(40px, 5vw, 80px);
+  }
+  .fz-coll-intro__rail {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 24px;
+    padding-bottom: 22px;
+    border-bottom: var(--fz-hairline);
+    font-family: var(--fz-mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(23, 18, 16, 0.55);
+  }
+  .fz-coll-intro__rail .fz-eyebrow {
+    justify-self: center;
+    margin: 0;
+    color: var(--fz-noce-warm);
+  }
+  .fz-coll-intro__grid {
+    margin-top: clamp(48px, 7vw, 96px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(36px, 6vw, 96px);
+    align-items: end;
+  }
+  .fz-coll-intro__title {
+    font-family: var(--fz-display);
+    font-weight: 400;
+    font-size: clamp(40px, 5.2vw, 96px);
+    line-height: 0.98;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--fz-noce);
+  }
+  .fz-coll-intro__title em {
+    font-family: var(--fz-editorial);
+    font-style: italic;
+    font-weight: 300;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    color: var(--fz-ottone);
+  }
+  .fz-coll-intro__copy {
+    max-width: 50ch;
+  }
+  .fz-coll-intro__copy .fz-lede {
+    margin: 0 0 18px;
+    font-size: clamp(17px, 1.5vw, 22px);
+  }
+  .fz-coll-intro__copy .fz-body {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  /* ── Plates wrapper ───────────────────────────────────────── */
+  .fz-coll-list {
+    background: var(--fz-calce);
+    padding: clamp(32px, 4vw, 72px) var(--fz-gutter) clamp(48px, 6vw, 100px);
+  }
+  .fz-coll-list__head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 24px;
+    padding-bottom: 18px;
+    margin-bottom: clamp(36px, 5vw, 72px);
+    border-bottom: var(--fz-hairline);
+  }
+  .fz-coll-list__head .fz-mono { color: rgba(23, 18, 16, 0.55); }
+
+  /* ── Single plate ─────────────────────────────────────────── */
+  .fz-coll-plate {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 5vw, 88px);
+    row-gap: clamp(24px, 3vw, 48px);
+    align-items: center;
+    padding: clamp(48px, 6vw, 96px) 0;
+    border-bottom: var(--fz-hairline);
+  }
+  .fz-coll-plate:last-child { border-bottom: 0; }
+  .fz-coll-plate__media { grid-column: 1; grid-row: 1; }
+  .fz-coll-plate__body  { grid-column: 2; grid-row: 1; }
+  .fz-coll-plate--reverse .fz-coll-plate__media { grid-column: 2; }
+  .fz-coll-plate--reverse .fz-coll-plate__body  { grid-column: 1; }
+
+  .fz-coll-plate__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--fz-noce-deep);
+    aspect-ratio: 5 / 4;
+    isolation: isolate;
+  }
+  .fz-coll-plate__media img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s cubic-bezier(.4,0,.2,1), filter 1.4s ease;
+    filter: brightness(0.94) saturate(0.98);
+  }
+  .fz-coll-plate__media:hover img {
+    transform: scale(1.035);
+    filter: brightness(1.02) saturate(1);
+  }
+  .fz-coll-plate__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(7,5,4,0) 60%, rgba(7,5,4,0.42) 100%),
+      linear-gradient(90deg, rgba(7,5,4,0.16), rgba(7,5,4,0) 40%);
+    pointer-events: none;
+  }
+  .fz-coll-plate__num {
+    position: absolute;
+    top: clamp(20px, 2.4vw, 36px);
+    left: clamp(22px, 2.6vw, 38px);
+    z-index: 2;
+    font-family: var(--fz-editorial);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(64px, 7vw, 120px);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: var(--fz-ottone-bright);
+    opacity: 0.95;
+    pointer-events: none;
+    text-shadow: 0 8px 36px rgba(0, 0, 0, 0.55);
+  }
+  .fz-coll-plate__sku {
+    position: absolute;
+    bottom: clamp(18px, 2vw, 28px);
+    right: clamp(20px, 2.4vw, 32px);
+    z-index: 2;
+    font-family: var(--fz-mono);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(232, 192, 116, 0.86);
+  }
+
+  .fz-coll-plate__body {
+    display: flex;
+    flex-direction: column;
+    max-width: 56ch;
+  }
+  .fz-coll-plate__rail {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 18px;
+    padding-bottom: 12px;
+    margin-bottom: clamp(20px, 2.4vw, 32px);
+    border-bottom: var(--fz-hairline);
+    font-family: var(--fz-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(23, 18, 16, 0.6);
+  }
+  .fz-coll-plate__eyebrow {
+    font-family: var(--fz-caps);
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    font-size: 11px;
+    color: var(--fz-ottone);
+    margin: 0 0 clamp(14px, 1.6vw, 22px);
+  }
+  .fz-coll-plate__name {
+    font-family: var(--fz-display);
+    font-weight: 400;
+    font-size: clamp(52px, 7.4vw, 112px);
+    line-height: 0.9;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    color: var(--fz-noce);
+    margin: 0 0 clamp(14px, 1.6vw, 20px);
+  }
+  .fz-coll-plate__tagline {
+    font-family: var(--fz-editorial);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(20px, 1.9vw, 28px);
+    line-height: 1.3;
+    color: var(--fz-noce-warm);
+    margin: 0 0 clamp(18px, 2vw, 26px);
+    max-width: 24ch;
+  }
+  .fz-coll-plate__body p.fz-body {
+    margin: 0 0 clamp(24px, 3vw, 38px);
+    max-width: 48ch;
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  .fz-coll-plate__cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0 8px;
+    font-family: var(--fz-caps);
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--fz-noce);
+    border-bottom: 0.5px solid var(--fz-noce);
+    transition: gap 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
+  .fz-coll-plate__cta:hover {
+    color: var(--fz-ottone);
+    border-color: var(--fz-ottone);
+    gap: 22px;
+  }
+
+  /* Brass mark between plates — stadium glyph */
+  .fz-coll-plate-mark {
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 2.4vw, 36px) 0;
+  }
+  .fz-coll-plate-mark::before {
+    content: "";
+    width: 10px; height: 22px;
+    border-radius: 11px;
+    background: var(--fz-ottone);
+    opacity: 0.55;
+  }
+
+  /* ── Foot CTA ─────────────────────────────────────────────── */
+  .fz-coll-foot {
+    background: var(--fz-noce-deep);
+    color: var(--fz-calce);
+    padding: clamp(56px, 7vw, 110px) var(--fz-gutter);
+    text-align: center;
+  }
+  .fz-coll-foot__eyebrow {
+    font-family: var(--fz-caps);
+    text-transform: uppercase;
+    letter-spacing: 0.55em;
+    font-size: 11px;
+    color: var(--fz-ottone-bright);
+    opacity: 0.85;
+    margin: 0 0 22px;
+  }
+  .fz-coll-foot__title {
+    font-family: var(--fz-display);
+    font-weight: 400;
+    font-size: clamp(34px, 4vw, 60px);
+    line-height: 1.04;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 auto 22px;
+    max-width: 22ch;
+  }
+  .fz-coll-foot__lede {
+    font-family: var(--fz-editorial);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(17px, 1.4vw, 22px);
+    line-height: 1.5;
+    color: rgba(232, 192, 116, 0.82);
+    margin: 0 auto 38px;
+    max-width: 56ch;
+  }
+  .fz-coll-foot .fz-cta {
+    color: var(--fz-ottone-bright);
+    border-color: rgba(232, 192, 116, 0.45);
+  }
+
+  /* ── Responsive ───────────────────────────────────────────── */
+  @media (max-width: 1100px) {
+    .fz-coll-intro__grid { grid-template-columns: 1fr; gap: 32px; align-items: start; }
+  }
+  @media (max-width: 900px) {
+    .fz-coll-plate,
+    .fz-coll-plate--reverse {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 44px 0;
+    }
+    .fz-coll-plate__media,
+    .fz-coll-plate__body,
+    .fz-coll-plate--reverse .fz-coll-plate__media,
+    .fz-coll-plate--reverse .fz-coll-plate__body {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .fz-coll-plate__media { aspect-ratio: 4 / 3; }
+    .fz-coll-intro__rail { gap: 12px; font-size: 9px; }
+  }
+  @media (max-width: 540px) {
+    .fz-coll-intro__rail {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .fz-coll-intro__rail .fz-eyebrow { justify-self: center; }
+  }
+</style>
 </head>
 <body>
 
 <nav class="fz-nav">
-  <a href="index.html" class="fz-nav__brand">FREZZE</a>
+  <a href="index.html" class="fz-nav__brand" aria-label="Frezze · strona główna"><span class="fz-mark"><span class="fz-mark__stadium" aria-hidden="true"></span><span class="fz-mark__letter">F</span></span></a>
   <div class="fz-nav__links">
     <a href="collezioni.html" class="is-active">Kolekcje</a>
     <a href="atelier.html">Atelier</a>
@@ -22,136 +328,185 @@
   <div class="fz-nav__meta">MMXXVI · Vol. I</div>
 </nav>
 
-<!-- ── HEAD ─────────────────────────────────────────────────── -->
-<section class="fz-section" style="padding-top: 88px; padding-bottom: 72px;">
-  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: var(--fz-hairline); padding-bottom: 28px;">
-    <div class="fz-mono">CATALOGO · MMXXVI · VOL. I</div>
-    <div class="fz-eyebrow">§ Collezioni</div>
-    <div class="fz-mono">07 famiglie · 36 wariantów</div>
+<!-- ── INTRO ────────────────────────────────────────────────── -->
+<header class="fz-coll-intro">
+  <div class="fz-coll-intro__rail">
+    <span>Catalogo · MMXXVI · Vol. I</span>
+    <span class="fz-eyebrow">§ Collezioni</span>
+    <span>VII famiglie · XXVI varianti</span>
   </div>
 
-  <div class="fz-two" style="margin-top: 80px;">
-    <h1 class="fz-h1">
+  <div class="fz-coll-intro__grid">
+    <h1 class="fz-coll-intro__title">
       Siedem rodzin.<br>
-      Trzydzieści sześć wariantów.<br>
-      <span style="color: var(--fz-noce-warm);">Jeden moduł.</span>
+      Dwadzieścia sześć wariantów.<br>
+      <em>Jeden moduł.</em>
     </h1>
-    <div>
-      <p class="fz-lede" style="margin-bottom: 28px;">
-        Katalog otwiera się rodzinami, zamyka wariantami. Każda rodzina jest gestem &mdash; pionowej fali, owalu, łuku, kropli. Każdy wariant jest dialektem tego gestu.
-      </p>
-      <p class="fz-body">
-        Nazwy pozostają włoskie &mdash; są wymiarem materii, nie marketingu. Wariant jest opisany jak fragment partytury: tempo (gęstość frezu), tonacja (kolor oleju), instrument (rodzaj orzecha).
-      </p>
+    <div class="fz-coll-intro__copy">
+      <p class="fz-lede">Katalog otwiera się rodzinami, zamyka wariantami. Każda rodzina jest gestem — pionowej fali, owalu, łuku, kropli.</p>
+      <p class="fz-body">Nazwy pozostają włoskie — są wymiarem materii, nie marketingu. Wariant opisany jak fragment partytury: tempo (gęstość frezu), tonacja (kolor oleju), instrument (rodzaj orzecha).</p>
     </div>
   </div>
-</section>
+</header>
 
-<!-- ── TABELA KOLEKCJI ───────────────────────────────────────── -->
-<section class="fz-section fz-section--calce" style="padding-top: 56px;">
-  <div class="fz-section__head">
+<!-- ── PLATES ───────────────────────────────────────────────── -->
+<section class="fz-coll-list" aria-label="Kolekcje paneli">
+  <div class="fz-coll-list__head">
     <div class="fz-eyebrow">§ Indice</div>
     <span></span>
-    <div class="fz-mono">Tablica I</div>
+    <div class="fz-mono">Tavola I · 7 kolekcji</div>
   </div>
 
-  <div style="display: grid; grid-template-columns: 1fr; gap: 0;">
-
-    <!-- STADIO -->
-    <a href="collezioni/stadio.html" style="display: grid; grid-template-columns: 80px 1fr 220px 280px 1fr 60px; align-items: center; gap: 28px; padding: 28px 0; border-bottom: var(--fz-hairline); color: inherit; transition: background 0.3s ease;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
-      <div class="fz-mono" style="font-size: 13px;">No. 01</div>
-      <div>
-        <div class="fz-h3" style="font-size: 32px;">Stadio</div>
-        <div class="fz-mono" style="margin-top: 6px;">FZ–STA · 8 wariantów</div>
-      </div>
-      <div class="fz-italic" style="font-size: 16px;">Sygnaturowy owal</div>
-      <div class="fz-body" style="font-size: 14px; line-height: 1.5;">Pionowy owal R = ½ szer. powtórzony, zagęszczony, obrócony. Jedyny prawdziwy znak marki w skali ściany.</div>
-      <div style="aspect-ratio: 4/3; overflow: hidden;"><img src="assets/collections/stadio/stadio-corpo.png" alt="" style="width: 100%; height: 100%; object-fit: cover;"></div>
-      <div class="fz-mono" style="text-align: right; font-size: 18px;">→</div>
+  <!-- I · STADIO -->
+  <article class="fz-coll-plate">
+    <a class="fz-coll-plate__media" href="collezioni/stadio.html" aria-label="Otwórz dossier Stadio">
+      <img src="assets/collections/stadio/stadio-pilastri.png" alt="Stadio Pilastri — pionowe owale frezowane w orzechu canaletto" loading="lazy">
+      <span class="fz-coll-plate__num" aria-hidden="true">I</span>
+      <span class="fz-coll-plate__sku">FZ–STA · Pilastri</span>
     </a>
-
-    <!-- ONDA -->
-    <a href="collezioni/onda.html" style="display: grid; grid-template-columns: 80px 1fr 220px 280px 1fr 60px; align-items: center; gap: 28px; padding: 28px 0; border-bottom: var(--fz-hairline); color: inherit;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
-      <div class="fz-mono" style="font-size: 13px;">No. 02</div>
-      <div>
-        <div class="fz-h3" style="font-size: 32px;">Onda</div>
-        <div class="fz-mono" style="margin-top: 6px;">FZ–OND · 4 warianty</div>
+    <div class="fz-coll-plate__body">
+      <div class="fz-coll-plate__rail">
+        <span>No. 01 · FZ–STA</span>
+        <span>8 wariantów</span>
       </div>
-      <div class="fz-italic" style="font-size: 16px;">Pion, który oddycha</div>
-      <div class="fz-body" style="font-size: 14px; line-height: 1.5;">Wertykalne łuki splatają się w ciągłej fali. Powstała z myślą o apartamentach o dramatycznej skali wysokości.</div>
-      <div style="aspect-ratio: 4/3; overflow: hidden;"><img src="assets/collections/onda/onda-pilastro.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"></div>
-      <div class="fz-mono" style="text-align: right; font-size: 18px;">→</div>
-    </a>
+      <p class="fz-coll-plate__eyebrow">§ Sygnaturowy owal</p>
+      <h2 class="fz-coll-plate__name">Stadio</h2>
+      <p class="fz-coll-plate__tagline">Owal, który zna swoją miarę.</p>
+      <p class="fz-body">Pionowy owal R = ½ szerokości, stosunek 1 : 2.286. Powracający, zagęszczany, obracany — jedyny prawdziwy znak marki w skali ściany. Od miniatury 14 mm po korpus 240 mm.</p>
+      <a class="fz-coll-plate__cta" href="collezioni/stadio.html">Otwórz dossier <span>→</span></a>
+    </div>
+  </article>
 
-    <!-- MARE -->
-    <a href="collezioni/mare.html" style="display: grid; grid-template-columns: 80px 1fr 220px 280px 1fr 60px; align-items: center; gap: 28px; padding: 28px 0; border-bottom: var(--fz-hairline); color: inherit;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
-      <div class="fz-mono" style="font-size: 13px;">No. 03</div>
-      <div>
-        <div class="fz-h3" style="font-size: 32px;">Mare</div>
-        <div class="fz-mono" style="margin-top: 6px;">FZ–MAR · 3 warianty</div>
+  <!-- II · ONDA -->
+  <article class="fz-coll-plate fz-coll-plate--reverse">
+    <a class="fz-coll-plate__media" href="collezioni/onda.html" aria-label="Otwórz dossier Onda">
+      <img src="assets/collections/onda/onda-pilastro.jpg" alt="Onda Pilastro — wertykalna fala frezowana w orzechu" loading="lazy">
+      <span class="fz-coll-plate__num" aria-hidden="true">II</span>
+      <span class="fz-coll-plate__sku">FZ–OND · Pilastro</span>
+    </a>
+    <div class="fz-coll-plate__body">
+      <div class="fz-coll-plate__rail">
+        <span>No. 02 · FZ–OND</span>
+        <span>3 wariantów</span>
       </div>
-      <div class="fz-italic" style="font-size: 16px;">Figura · narracja</div>
-      <div class="fz-body" style="font-size: 14px; line-height: 1.5;">Najbardziej figuralna z rodzin &mdash; fala Hokusai jako relief. Pojedyncza ściana, jeden obraz, jedno zdanie.</div>
-      <div style="aspect-ratio: 4/3; overflow: hidden;"><img src="assets/collections/mare/mare-kanagawa.png" alt="" style="width: 100%; height: 100%; object-fit: cover;"></div>
-      <div class="fz-mono" style="text-align: right; font-size: 18px;">→</div>
-    </a>
+      <p class="fz-coll-plate__eyebrow">§ Pion, który oddycha</p>
+      <h2 class="fz-coll-plate__name">Onda</h2>
+      <p class="fz-coll-plate__tagline">Wertykalna fala — wysokość w cnocie.</p>
+      <p class="fz-body">Wertykalne łuki splatają się w ciągłej fali. Powstała z myślą o apartamentach o dramatycznej skali wysokości — kierunek rysunku przesuwa wzrok ku górze, pierwszy plan gładki, drugi kierowany.</p>
+      <a class="fz-coll-plate__cta" href="collezioni/onda.html">Otwórz dossier <span>→</span></a>
+    </div>
+  </article>
 
-    <!-- ARCATA -->
-    <a href="collezioni/arcata.html" style="display: grid; grid-template-columns: 80px 1fr 220px 280px 1fr 60px; align-items: center; gap: 28px; padding: 28px 0; border-bottom: var(--fz-hairline); color: inherit;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
-      <div class="fz-mono" style="font-size: 13px;">No. 04</div>
-      <div>
-        <div class="fz-h3" style="font-size: 32px;">Arcata</div>
-        <div class="fz-mono" style="margin-top: 6px;">FZ–ARC · 5 wariantów</div>
+  <!-- III · MARE -->
+  <article class="fz-coll-plate">
+    <a class="fz-coll-plate__media" href="collezioni/mare.html" aria-label="Otwórz dossier Mare">
+      <img src="assets/collections/mare/mare-kanagawa.png" alt="Mare Kanagawa — fala Hokusai jako relief frezowany" loading="lazy">
+      <span class="fz-coll-plate__num" aria-hidden="true">III</span>
+      <span class="fz-coll-plate__sku">FZ–MAR · Kanagawa</span>
+    </a>
+    <div class="fz-coll-plate__body">
+      <div class="fz-coll-plate__rail">
+        <span>No. 03 · FZ–MAR</span>
+        <span>3 wariantów</span>
       </div>
-      <div class="fz-italic" style="font-size: 16px;">Bazylika · kolumnada</div>
-      <div class="fz-body" style="font-size: 14px; line-height: 1.5;">Łuk romański, łuski rybie, kolumnada &mdash; trzy odniesienia z włoskiego renesansu sprowadzone do rytmu frezu.</div>
-      <div style="aspect-ratio: 4/3; overflow: hidden;"><img src="assets/collections/arcata/arcata-squama.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"></div>
-      <div class="fz-mono" style="text-align: right; font-size: 18px;">→</div>
-    </a>
+      <p class="fz-coll-plate__eyebrow">§ Figura · narracja</p>
+      <h2 class="fz-coll-plate__name">Mare</h2>
+      <p class="fz-coll-plate__tagline">Hokusai, w lite drewno.</p>
+      <p class="fz-body">Najbardziej figuralna z rodzin — Wielka Fala Hokusai sprowadzona do reliefu. Nie cytat, ale przekład. Każdy panel jest unikatowy, pianki rzeźbione ręcznie na końcu procesu CNC. Na jedną ścianę, jedno zdarzenie.</p>
+      <a class="fz-coll-plate__cta" href="collezioni/mare.html">Otwórz dossier <span>→</span></a>
+    </div>
+  </article>
 
-    <!-- FOGLIA -->
-    <a href="collezioni/foglia.html" style="display: grid; grid-template-columns: 80px 1fr 220px 280px 1fr 60px; align-items: center; gap: 28px; padding: 28px 0; border-bottom: var(--fz-hairline); color: inherit;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
-      <div class="fz-mono" style="font-size: 13px;">No. 05</div>
-      <div>
-        <div class="fz-h3" style="font-size: 32px;">Foglia</div>
-        <div class="fz-mono" style="margin-top: 6px;">FZ–FOG · 2 warianty</div>
+  <!-- IV · ARCATA -->
+  <article class="fz-coll-plate fz-coll-plate--reverse">
+    <a class="fz-coll-plate__media" href="collezioni/arcata.html" aria-label="Otwórz dossier Arcata">
+      <img src="assets/collections/arcata/arcata-teatro.png" alt="Arcata Teatro — rytm łuków romańskich w panelu z orzecha" loading="lazy">
+      <span class="fz-coll-plate__num" aria-hidden="true">IV</span>
+      <span class="fz-coll-plate__sku">FZ–ARC · Teatro</span>
+    </a>
+    <div class="fz-coll-plate__body">
+      <div class="fz-coll-plate__rail">
+        <span>No. 04 · FZ–ARC</span>
+        <span>3 wariantów</span>
       </div>
-      <div class="fz-italic" style="font-size: 16px;">Organika w linii</div>
-      <div class="fz-body" style="font-size: 14px; line-height: 1.5;">Kropla i lotos jako dwa stany jednej linii. Najbardziej kobieca z rodzin &mdash; gabinety, garderoby, buduary.</div>
-      <div style="aspect-ratio: 4/3; overflow: hidden;"><img src="assets/collections/foglia/foglia-loto.png" alt="" style="width: 100%; height: 100%; object-fit: cover;"></div>
-      <div class="fz-mono" style="text-align: right; font-size: 18px;">→</div>
-    </a>
+      <p class="fz-coll-plate__eyebrow">§ Bazylika · kolumnada</p>
+      <h2 class="fz-coll-plate__name">Arcata</h2>
+      <p class="fz-coll-plate__tagline">Łuk romański w dwóch wymiarach.</p>
+      <p class="fz-body">Cytat z architektury sprowadzony do reliefu. Powtarzalność łuku tworzy rytm, jakiego nie dają kolumny — wrażenie kolumnady bez fizycznej kolumnady. Idealna dla niskich pomieszczeń, w których wysokość trzeba sugerować.</p>
+      <a class="fz-coll-plate__cta" href="collezioni/arcata.html">Otwórz dossier <span>→</span></a>
+    </div>
+  </article>
 
-    <!-- CONCAVO -->
-    <a href="collezioni/concavo.html" style="display: grid; grid-template-columns: 80px 1fr 220px 280px 1fr 60px; align-items: center; gap: 28px; padding: 28px 0; border-bottom: var(--fz-hairline); color: inherit;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
-      <div class="fz-mono" style="font-size: 13px;">No. 06</div>
-      <div>
-        <div class="fz-h3" style="font-size: 32px;">Concavo</div>
-        <div class="fz-mono" style="margin-top: 6px;">FZ–CON · 3 warianty</div>
+  <!-- V · FOGLIA -->
+  <article class="fz-coll-plate">
+    <a class="fz-coll-plate__media" href="collezioni/foglia.html" aria-label="Otwórz dossier Foglia">
+      <img src="assets/collections/foglia/foglia-loto.png" alt="Foglia Loto — sześciopłatkowy lotos frezowany w orzechu" loading="lazy">
+      <span class="fz-coll-plate__num" aria-hidden="true">V</span>
+      <span class="fz-coll-plate__sku">FZ–FOG · Loto</span>
+    </a>
+    <div class="fz-coll-plate__body">
+      <div class="fz-coll-plate__rail">
+        <span>No. 05 · FZ–FOG</span>
+        <span>2 wariantów</span>
       </div>
-      <div class="fz-italic" style="font-size: 16px;">Wstęga · łuk wklęsły</div>
-      <div class="fz-body" style="font-size: 14px; line-height: 1.5;">Stadiony połączone w ciągłą wstęgę. Najtrudniejsza technicznie &mdash; tor frezu nie ma początku ani końca.</div>
-      <div style="aspect-ratio: 4/3; overflow: hidden;"><img src="assets/collections/concavo/concavo-serpentina.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"></div>
-      <div class="fz-mono" style="text-align: right; font-size: 18px;">→</div>
-    </a>
+      <p class="fz-coll-plate__eyebrow">§ Organika w linii</p>
+      <h2 class="fz-coll-plate__name">Foglia</h2>
+      <p class="fz-coll-plate__tagline">Kropla, lotos — dwa stany linii.</p>
+      <p class="fz-body">Najbardziej kobieca z rodzin — to nie ozdoba, to anatomia. Linia powraca do siebie, rysunek spotyka punkt startu. Dla gabinetów, garderób, buduarów — wnętrz, w których obecność osoby pisze się dłużej niż obecność architekta.</p>
+      <a class="fz-coll-plate__cta" href="collezioni/foglia.html">Otwórz dossier <span>→</span></a>
+    </div>
+  </article>
 
-    <!-- GEOMETRIA -->
-    <a href="collezioni/geometria.html" style="display: grid; grid-template-columns: 80px 1fr 220px 280px 1fr 60px; align-items: center; gap: 28px; padding: 28px 0; border-bottom: var(--fz-hairline); color: inherit;" onmouseover="this.style.background='rgba(0,0,0,0.02)'" onmouseout="this.style.background='transparent'">
-      <div class="fz-mono" style="font-size: 13px;">No. 07</div>
-      <div>
-        <div class="fz-h3" style="font-size: 32px;">Geometria</div>
-        <div class="fz-mono" style="margin-top: 6px;">FZ–GEO · 11 wariantów</div>
+  <!-- VI · CONCAVO -->
+  <article class="fz-coll-plate fz-coll-plate--reverse">
+    <a class="fz-coll-plate__media" href="collezioni/concavo.html" aria-label="Otwórz dossier Concavo">
+      <img src="assets/collections/concavo/concavo-serpentina.jpg" alt="Concavo Serpentina — wstęga wklęsła frezowana 5-osiowym CNC" loading="lazy">
+      <span class="fz-coll-plate__num" aria-hidden="true">VI</span>
+      <span class="fz-coll-plate__sku">FZ–CON · Serpentina</span>
+    </a>
+    <div class="fz-coll-plate__body">
+      <div class="fz-coll-plate__rail">
+        <span>No. 06 · FZ–CON</span>
+        <span>1 wariant</span>
       </div>
-      <div class="fz-italic" style="font-size: 16px;">Czysty rytm</div>
-      <div class="fz-body" style="font-size: 14px; line-height: 1.5;">Diament, plaster miodu, splot, eklipsa, chevron. Najszerszy zestaw &mdash; dla wnętrz, które potrzebują tekstury bardziej niż obrazu.</div>
-      <div style="aspect-ratio: 4/3; overflow: hidden;"><img src="assets/collections/geometria/geometria-intreccio.png" alt="" style="width: 100%; height: 100%; object-fit: cover;"></div>
-      <div class="fz-mono" style="text-align: right; font-size: 18px;">→</div>
-    </a>
+      <p class="fz-coll-plate__eyebrow">§ Wstęga · łuk wklęsły</p>
+      <h2 class="fz-coll-plate__name">Concavo</h2>
+      <p class="fz-coll-plate__tagline">Tor frezu bez początku.</p>
+      <p class="fz-body">Najtrudniejsza technicznie rodzina — tor frezu jest ciągłą wstęgą, bez punktu startu i końca. Stadiony łączą się w łuki wklęsłe. Realizacja jednego panelu trwa 14 godzin, 5-osiowe CNC z głowicą indeksowaną co 0.05°. Numeracja ręczna.</p>
+      <a class="fz-coll-plate__cta" href="collezioni/concavo.html">Otwórz dossier <span>→</span></a>
+    </div>
+  </article>
 
-  </div>
+  <!-- VII · GEOMETRIA -->
+  <article class="fz-coll-plate">
+    <a class="fz-coll-plate__media" href="collezioni/geometria.html" aria-label="Otwórz dossier Geometria">
+      <img src="assets/collections/geometria/geometria-esagono.png" alt="Geometria Esagono — sześciokątna mozaika frezowana w orzechu" loading="lazy">
+      <span class="fz-coll-plate__num" aria-hidden="true">VII</span>
+      <span class="fz-coll-plate__sku">FZ–GEO · Esagono</span>
+    </a>
+    <div class="fz-coll-plate__body">
+      <div class="fz-coll-plate__rail">
+        <span>No. 07 · FZ–GEO</span>
+        <span>6 wariantów</span>
+      </div>
+      <p class="fz-coll-plate__eyebrow">§ Czysty rytm</p>
+      <h2 class="fz-coll-plate__name">Geometria</h2>
+      <p class="fz-coll-plate__tagline">Tekstura, nie obraz.</p>
+      <p class="fz-body">Najszerszy zestaw rodziny — diament, plaster miodu, splot, eklipsa, chevron, księżyc. Każdy wariant ma historyczne odniesienie — od Pompejów po Padwy. Najbardziej uniwersalna: biura, hotele, restauracje, mieszkania prywatne.</p>
+      <a class="fz-coll-plate__cta" href="collezioni/geometria.html">Otwórz dossier <span>→</span></a>
+    </div>
+  </article>
 </section>
 
-<!-- ── FOOTER (compact) ──────────────────────────────────────── -->
+<!-- ── FOOT CTA ─────────────────────────────────────────────── -->
+<section class="fz-coll-foot">
+  <p class="fz-coll-foot__eyebrow">§ Campioni</p>
+  <h2 class="fz-coll-foot__title">Zacznij od próbki w świetle własnego wnętrza.</h2>
+  <p class="fz-coll-foot__lede">Atelier wysyła próbniki w skali 1 : 1 — orzech, olej, frez. Materiał przed rysunkiem.</p>
+  <a class="fz-cta" href="contatto.html">Umów próbki <span class="fz-cta__arrow">→</span></a>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────────── -->
 <footer class="fz-footer">
   <div class="fz-footer__inner">
     <div>
