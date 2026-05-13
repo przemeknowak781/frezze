@@ -87,7 +87,7 @@
     isolation: isolate;
     background:
       linear-gradient(180deg, rgba(7, 5, 4, 0.96) 0%, rgba(22, 13, 9, 0.98) 56%, rgba(41, 24, 16, 0.94) 100%),
-      url("assets/collections/stadio/stadio-arcata-densa.png") center / cover;
+      url("assets/collections/stadio/stadio-arcata-densa.webp") center / cover;
     color: var(--fz-calce);
     padding-top: clamp(64px, 7vw, 110px);
     padding-bottom: clamp(72px, 9vw, 140px);
@@ -452,7 +452,7 @@
     }
   }
 
-  .fz-home-hero { --fz-hero-bg: url("assets/collections/stadio/stadio-arcata-densa.png"); }
+  .fz-home-hero { --fz-hero-bg: url("assets/collections/stadio/stadio-arcata-densa.webp"); }
   .fz-home-hero::before { background-image: var(--fz-hero-bg) !important; transition: background-image 1100ms ease; }
   .fz-hero-layer {
     will-change: opacity, transform;
@@ -500,14 +500,14 @@
 </nav>
 
 <header class="fz-home-hero">
-  <img id="fz-hero-img-a" class="fz-home-hero__image fz-home-hero__image--rotated fz-hero-layer fz-hero-layer--on" src="assets/collections/stadio/stadio-arcata-densa.png" alt="Panel Stadio Arcata Densa obrócony jako tło hero" fetchpriority="high">
-  <img id="fz-hero-img-b" class="fz-home-hero__image fz-home-hero__image--rotated fz-hero-layer" src="assets/collections/mare/mare-kanagawa.png" alt="" aria-hidden="true">
+  <img decoding="async" id="fz-hero-img-a" class="fz-home-hero__image fz-home-hero__image--rotated fz-hero-layer fz-hero-layer--on" src="assets/collections/stadio/stadio-arcata-densa.webp" alt="Panel Stadio Arcata Densa obrócony jako tło hero" fetchpriority="high">
+  <img decoding="async" id="fz-hero-img-b" class="fz-home-hero__image fz-home-hero__image--rotated fz-hero-layer" src="assets/collections/mare/mare-kanagawa.webp" alt="" aria-hidden="true">
   <div class="fz-home-hero__shade"></div>
 
   <div class="fz-home-hero__inner">
     <div class="fz-home-hero__topline">
       <span>Atelier paneli ściennych</span>
-      <span>Warszawa / Mediolan</span>
+      <span>Drewinky × Rocaille</span>
     </div>
 
     <div class="fz-home-hero__content">
@@ -538,12 +538,12 @@
 <script>
 (function(){
   var slides = [
-    { img: 'assets/collections/stadio/stadio-arcata-densa.png',     alt: 'Panel Stadio Arcata Densa',  sku: 'FZ–STA–04', coll: 'Stadio',    variant: 'Arcata Densa', fmt: '1200 × 2400 × 18 mm', frez: 'R12 · 1.6 mm', fin: 'Olej mat 5°' },
-    { img: 'assets/collections/mare/mare-kanagawa.png',             alt: 'Panel Mare Kanagawa',        sku: 'FZ–MAR–01', coll: 'Mare',      variant: 'Kanagawa',     fmt: '1200 × 2400 × 18 mm', frez: 'R10 · 1.8 mm', fin: 'Olej mat 5°' },
-    { img: 'assets/collections/arcata/arcata-teatro.png',           alt: 'Panel Arcata Teatro',        sku: 'FZ–ARC–03', coll: 'Arcata',    variant: 'Teatro',       fmt: '1200 × 2400 × 18 mm', frez: 'R15 · 1.5 mm', fin: 'Olej mat 5°' },
-    { img: 'assets/collections/foglia/foglia-loto.png',             alt: 'Panel Foglia Loto',          sku: 'FZ–FOG–02', coll: 'Foglia',    variant: 'Loto',         fmt: '1200 × 1400 × 18 mm', frez: 'R6 · 1.2 mm',  fin: 'Olej mat 5°' },
-    { img: 'assets/collections/concavo/concavo-serpentina.jpg',     alt: 'Panel Concavo Serpentina',   sku: 'FZ–CON–01', coll: 'Concavo',   variant: 'Serpentina',   fmt: '1200 × 2400 × 18 mm', frez: 'R20 · 2.0 mm', fin: 'Olej mat 5°' },
-    { img: 'assets/collections/geometria/geometria-intreccio.png',  alt: 'Panel Geometria Intreccio',  sku: 'FZ–GEO–04', coll: 'Geometria', variant: 'Intreccio',    fmt: '1200 × 2400 × 18 mm', frez: 'R5 · 1.0 mm',  fin: 'Olej mat 5°' }
+    { img: 'assets/collections/stadio/stadio-arcata-densa.webp',     alt: 'Panel Stadio Arcata Densa',  sku: 'FZ–STA–04', coll: 'Stadio',    variant: 'Arcata Densa', fmt: '1200 × 2400 × 18 mm', frez: 'R12 · 1.6 mm', fin: 'Olej mat 5°' },
+    { img: 'assets/collections/mare/mare-kanagawa.webp',             alt: 'Panel Mare Kanagawa',        sku: 'FZ–MAR–01', coll: 'Mare',      variant: 'Kanagawa',     fmt: '1200 × 2400 × 18 mm', frez: 'R10 · 1.8 mm', fin: 'Olej mat 5°' },
+    { img: 'assets/collections/arcata/arcata-teatro.webp',           alt: 'Panel Arcata Teatro',        sku: 'FZ–ARC–03', coll: 'Arcata',    variant: 'Teatro',       fmt: '1200 × 2400 × 18 mm', frez: 'R15 · 1.5 mm', fin: 'Olej mat 5°' },
+    { img: 'assets/collections/foglia/foglia-loto.webp',             alt: 'Panel Foglia Loto',          sku: 'FZ–FOG–02', coll: 'Foglia',    variant: 'Loto',         fmt: '1200 × 1400 × 18 mm', frez: 'R6 · 1.2 mm',  fin: 'Olej mat 5°' },
+    { img: 'assets/collections/concavo/concavo-serpentina.webp',     alt: 'Panel Concavo Serpentina',   sku: 'FZ–CON–01', coll: 'Concavo',   variant: 'Serpentina',   fmt: '1200 × 2400 × 18 mm', frez: 'R20 · 2.0 mm', fin: 'Olej mat 5°' },
+    { img: 'assets/collections/geometria/geometria-intreccio.webp',  alt: 'Panel Geometria Intreccio',  sku: 'FZ–GEO–04', coll: 'Geometria', variant: 'Intreccio',    fmt: '1200 × 2400 × 18 mm', frez: 'R5 · 1.0 mm',  fin: 'Olej mat 5°' }
   ];
 
   var hero = document.querySelector('.fz-home-hero');
@@ -624,40 +624,40 @@
 
     <div class="fz-home-collection-grid">
       <a class="fz-home-tile fz-home-tile--wide" href="collezioni/stadio.html">
-        <img src="assets/collections/stadio/stadio-pilastri.png" alt="Kolekcja Stadio, pionowe owalne moduły" loading="lazy">
-        <img src="assets/collections/interni/hover-stadio.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
+        <img decoding="async" src="assets/collections/stadio/stadio-pilastri.webp" alt="Kolekcja Stadio, pionowe owalne moduły" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/hover-stadio.webp" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Stadio</span>
       </a>
       <a class="fz-home-tile" href="collezioni/onda.html">
-        <img src="assets/collections/onda/onda-monte.png" alt="Kolekcja Onda, frezowana fala" loading="lazy">
-        <img src="assets/collections/interni/hover-onda.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
+        <img decoding="async" src="assets/collections/onda/onda-monte.webp" alt="Kolekcja Onda, frezowana fala" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/hover-onda.webp" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Onda</span>
       </a>
       <a class="fz-home-tile" href="collezioni/mare.html">
-        <img src="assets/collections/mare/mare-kanagawa.png" alt="Kolekcja Mare, frez inspirowany falą" loading="lazy">
-        <img src="assets/collections/interni/hover-mare.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
+        <img decoding="async" src="assets/collections/mare/mare-kanagawa.webp" alt="Kolekcja Mare, frez inspirowany falą" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/hover-mare.webp" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Mare</span>
       </a>
       <a class="fz-home-tile" href="collezioni/arcata.html">
-        <img src="assets/collections/arcata/arcata-teatro.png" alt="Kolekcja Arcata, rytm łuków" loading="lazy">
-        <img src="assets/collections/interni/hover-arcata.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
+        <img decoding="async" src="assets/collections/arcata/arcata-teatro.webp" alt="Kolekcja Arcata, rytm łuków" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/hover-arcata.webp" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Arcata</span>
       </a>
       <a class="fz-home-tile" href="collezioni/foglia.html">
-        <img src="assets/collections/foglia/foglia-loto.png" alt="Kolekcja Foglia, organiczny frez liścia" loading="lazy">
-        <img src="assets/collections/interni/interno-citta-loft.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
+        <img decoding="async" src="assets/collections/foglia/foglia-loto.webp" alt="Kolekcja Foglia, organiczny frez liścia" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/interno-citta-loft.webp" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Foglia</span>
       </a>
       <a class="fz-home-tile" href="collezioni/concavo.html">
         <span class="fz-home-tile__viewport">
-          <img class="fz-home-tile__img--rotated" src="assets/collections/concavo/concavo-serpentina.jpg" alt="Kolekcja Concavo, wklęsła serpentyna" loading="lazy">
+          <img decoding="async" class="fz-home-tile__img--rotated" src="assets/collections/concavo/concavo-serpentina.webp" alt="Kolekcja Concavo, wklęsła serpentyna" loading="lazy">
         </span>
-        <img src="assets/collections/interni/interno-concavo-loft.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/interno-concavo-loft.webp" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Concavo</span>
       </a>
       <a class="fz-home-tile fz-home-tile--long" href="collezioni/geometria.html">
-        <img src="assets/collections/geometria/geometria-esagono.png" alt="Kolekcja Geometria, frezowany sześciokąt" loading="lazy">
-        <img src="assets/collections/interni/interno-intreccio-vertice.png" class="fz-home-tile__hover-img" alt="" loading="lazy">
+        <img decoding="async" src="assets/collections/geometria/geometria-esagono.webp" alt="Kolekcja Geometria, frezowany sześciokąt" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/interno-intreccio-vertice.webp" class="fz-home-tile__hover-img" alt="" loading="lazy">
         <span>Geometria</span>
       </a>
     </div>
@@ -672,7 +672,7 @@
 
     <div class="fz-home-product__grid">
       <figure class="fz-home-product__primary">
-        <img src="assets/collections/interni/interno-intreccio-vertice.png" alt="Wizualizacja wnętrza z frezowaną ścianą — Intreccio Vertice" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/interno-intreccio-vertice.webp" alt="Wizualizacja wnętrza z frezowaną ścianą — Intreccio Vertice" loading="lazy">
         <figcaption class="fz-image-note">
           <span>Intreccio Vertice</span>
           <span>panel w skali wnętrza</span>
@@ -738,7 +738,7 @@
       </div>
 
       <a class="fz-tavola-feature" href="collezioni/stadio.html" aria-label="Zobacz kolekcję Stadio">
-        <img src="assets/collections/interni/interno-stadio-penthouse.png" alt="Penthouse z frezowaną ścianą kolekcji Stadio" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/interno-stadio-penthouse.webp" alt="Penthouse z frezowaną ścianą kolekcji Stadio" loading="lazy">
         <span class="fz-tavola-feature__caption">
           <span>
             <span class="fz-h3 fz-tavola-feature__title">Stadio Penthouse</span>
@@ -754,7 +754,7 @@
     <div class="fz-tavola-grid is-collapsed" id="fz-tavola-grid">
       <a class="fz-plate fz-plate--wide" href="collezioni/stadio.html">
         <span class="fz-italic fz-plate__num">I</span>
-        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-pilastri.png" alt="Stadio Pilastri, pionowe owalne moduły" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/stadio/stadio-pilastri.webp" alt="Stadio Pilastri, pionowe owalne moduły" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Pilastri</span>
           <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–04 · filary pionowe</span>
@@ -762,7 +762,7 @@
       </a>
       <a class="fz-plate" href="collezioni/onda.html">
         <span class="fz-italic fz-plate__num">II</span>
-        <span class="fz-plate__img"><img src="assets/collections/onda/onda-soffio.png" alt="Onda Soffio, miękki falujący frez" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/onda/onda-soffio.webp" alt="Onda Soffio, miękki falujący frez" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Soffio</span>
           <span class="fz-mono fz-plate__caption">Onda · FZ–OND–03 · soft wave</span>
@@ -770,7 +770,7 @@
       </a>
       <a class="fz-plate" href="collezioni/foglia.html">
         <span class="fz-italic fz-plate__num">III</span>
-        <span class="fz-plate__img"><img src="assets/collections/foglia/foglia-loto.png" alt="Foglia Loto, sześciopłatkowy frez organiczny" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/foglia/foglia-loto.webp" alt="Foglia Loto, sześciopłatkowy frez organiczny" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Loto</span>
           <span class="fz-mono fz-plate__caption">Foglia · FZ–FOG–02 · linia zamknięta</span>
@@ -778,7 +778,7 @@
       </a>
       <a class="fz-plate fz-plate--slim" href="collezioni/mare.html">
         <span class="fz-italic fz-plate__num">IV</span>
-        <span class="fz-plate__img"><img src="assets/collections/mare/mare-kanagawa.png" alt="Mare Kanagawa, frezowana fala" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/mare/mare-kanagawa.webp" alt="Mare Kanagawa, frezowana fala" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Kanagawa</span>
           <span class="fz-mono fz-plate__caption">Mare · FZ–MAR–01 · figura fali</span>
@@ -786,7 +786,7 @@
       </a>
       <a class="fz-plate" href="collezioni/arcata.html">
         <span class="fz-italic fz-plate__num">V</span>
-        <span class="fz-plate__img"><img src="assets/collections/arcata/arcata-teatro.png" alt="Arcata Teatro, rytm łuków" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/arcata/arcata-teatro.webp" alt="Arcata Teatro, rytm łuków" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Teatro</span>
           <span class="fz-mono fz-plate__caption">Arcata · FZ–ARC–03 · łuk ostrołukowy</span>
@@ -794,7 +794,7 @@
       </a>
       <a class="fz-plate" href="collezioni/geometria.html">
         <span class="fz-italic fz-plate__num">VI</span>
-        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-diamante.png" alt="Geometria Diamante, frez tangramu" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/geometria/geometria-diamante.webp" alt="Geometria Diamante, frez tangramu" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Diamante</span>
           <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–02 · tangram</span>
@@ -802,7 +802,7 @@
       </a>
       <a class="fz-plate" href="collezioni/concavo.html">
         <span class="fz-italic fz-plate__num">VII</span>
-        <span class="fz-plate__img"><img src="assets/collections/concavo/concavo-serpentina.jpg" alt="Concavo Serpentina, ciągła linia wklęsła" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/concavo/concavo-serpentina.webp" alt="Concavo Serpentina, ciągła linia wklęsła" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Serpentina</span>
           <span class="fz-mono fz-plate__caption">Concavo · FZ–CON–01 · 5 osi CNC</span>
@@ -810,7 +810,7 @@
       </a>
       <a class="fz-plate" href="collezioni/stadio.html">
         <span class="fz-italic fz-plate__num">VIII</span>
-        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-composizione.png" alt="Stadio Composizione, mieszane skale owalu" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/stadio/stadio-composizione.webp" alt="Stadio Composizione, mieszane skale owalu" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Composizione</span>
           <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–07 · mieszane skale</span>
@@ -818,7 +818,7 @@
       </a>
       <a class="fz-plate fz-plate--slim" href="collezioni/stadio.html">
         <span class="fz-italic fz-plate__num">IX</span>
-        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-eclissi.png" alt="Stadio Eclissi, owalna eklipsa frezowana" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/stadio/stadio-eclissi.webp" alt="Stadio Eclissi, owalna eklipsa frezowana" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Eclissi</span>
           <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–05 · eklipsa owalna</span>
@@ -826,7 +826,7 @@
       </a>
       <a class="fz-plate fz-plate--wide" href="collezioni/onda.html">
         <span class="fz-italic fz-plate__num">X</span>
-        <span class="fz-plate__img"><img src="assets/collections/onda/onda-monte.png" alt="Onda Monte, grzbiety fali frezowane" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/onda/onda-monte.webp" alt="Onda Monte, grzbiety fali frezowane" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Monte</span>
           <span class="fz-mono fz-plate__caption">Onda · FZ–OND–02 · grzbiet fali</span>
@@ -834,7 +834,7 @@
       </a>
       <a class="fz-plate" href="collezioni/arcata.html">
         <span class="fz-italic fz-plate__num">XI</span>
-        <span class="fz-plate__img"><img src="assets/collections/arcata/arcata-mista.png" alt="Arcata Mista, kompozycja łuków" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/arcata/arcata-mista.webp" alt="Arcata Mista, kompozycja łuków" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Mista</span>
           <span class="fz-mono fz-plate__caption">Arcata · FZ–ARC–02 · łuki mieszane</span>
@@ -842,7 +842,7 @@
       </a>
       <a class="fz-plate" href="collezioni/foglia.html">
         <span class="fz-italic fz-plate__num">XII</span>
-        <span class="fz-plate__img"><img src="assets/collections/foglia/foglia-goccia.png" alt="Foglia Goccia, frez kropli organicznej" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/foglia/foglia-goccia.webp" alt="Foglia Goccia, frez kropli organicznej" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Goccia</span>
           <span class="fz-mono fz-plate__caption">Foglia · FZ–FOG–01 · kropla zamknięta</span>
@@ -850,7 +850,7 @@
       </a>
       <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
         <span class="fz-italic fz-plate__num">XIII</span>
-        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-chevron.png" alt="Geometria Chevron, jodełka frezowana" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/geometria/geometria-chevron.webp" alt="Geometria Chevron, jodełka frezowana" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Chevron</span>
           <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–01 · jodełka</span>
@@ -858,7 +858,7 @@
       </a>
       <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
         <span class="fz-italic fz-plate__num">XIV</span>
-        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-intreccio.png" alt="Geometria Intreccio, splot frezowany" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/geometria/geometria-intreccio.webp" alt="Geometria Intreccio, splot frezowany" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Intreccio</span>
           <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–04 · splot</span>
@@ -866,7 +866,7 @@
       </a>
       <a class="fz-plate fz-plate--wide" href="collezioni/stadio.html">
         <span class="fz-italic fz-plate__num">XV</span>
-        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-arcata-densa.png" alt="Stadio Arcata Densa, gęsty rytm owali" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/stadio/stadio-arcata-densa.webp" alt="Stadio Arcata Densa, gęsty rytm owali" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Arcata Densa</span>
           <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–06 · pole gęste</span>
@@ -874,7 +874,7 @@
       </a>
       <a class="fz-plate" href="collezioni/stadio.html">
         <span class="fz-italic fz-plate__num">XVI</span>
-        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-corpo.png" alt="Stadio Corpo, pełny owal frezowany 240 mm" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/stadio/stadio-corpo.webp" alt="Stadio Corpo, pełny owal frezowany 240 mm" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Corpo</span>
           <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–01 · korpus 240 mm</span>
@@ -882,7 +882,7 @@
       </a>
       <a class="fz-plate" href="collezioni/stadio.html">
         <span class="fz-italic fz-plate__num">XVII</span>
-        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-minuto.png" alt="Stadio Minuto, gęsty pinstripe" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/stadio/stadio-minuto.webp" alt="Stadio Minuto, gęsty pinstripe" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Minuto</span>
           <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–02 · pinstripe gęsty</span>
@@ -890,7 +890,7 @@
       </a>
       <a class="fz-plate" href="collezioni/stadio.html">
         <span class="fz-italic fz-plate__num">XVIII</span>
-        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-lungo.jpg" alt="Stadio Lungo, długi owal" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/stadio/stadio-lungo.webp" alt="Stadio Lungo, długi owal" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Lungo</span>
           <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–03 · długi owal</span>
@@ -898,7 +898,7 @@
       </a>
       <a class="fz-plate" href="collezioni/stadio.html">
         <span class="fz-italic fz-plate__num">XIX</span>
-        <span class="fz-plate__img"><img src="assets/collections/stadio/stadio-miniatura.jpg" alt="Stadio Miniatura, owal 14 mm" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/stadio/stadio-miniatura.webp" alt="Stadio Miniatura, owal 14 mm" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Miniatura</span>
           <span class="fz-mono fz-plate__caption">Stadio · FZ–STA–08 · owal 14 mm</span>
@@ -906,7 +906,7 @@
       </a>
       <a class="fz-plate" href="collezioni/arcata.html">
         <span class="fz-italic fz-plate__num">XX</span>
-        <span class="fz-plate__img"><img src="assets/collections/arcata/arcata-squama.jpg" alt="Arcata Squama, łuska rybia frezowana" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/arcata/arcata-squama.webp" alt="Arcata Squama, łuska rybia frezowana" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Squama</span>
           <span class="fz-mono fz-plate__caption">Arcata · FZ–ARC–01 · łuska</span>
@@ -914,7 +914,7 @@
       </a>
       <a class="fz-plate" href="collezioni/onda.html">
         <span class="fz-italic fz-plate__num">XXI</span>
-        <span class="fz-plate__img"><img src="assets/collections/onda/onda-pilastro.jpg" alt="Onda Pilastro, fala szpaltowa" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/onda/onda-pilastro.webp" alt="Onda Pilastro, fala szpaltowa" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Pilastro</span>
           <span class="fz-mono fz-plate__caption">Onda · FZ–OND–01 · szpaltowa</span>
@@ -922,7 +922,7 @@
       </a>
       <a class="fz-plate" href="collezioni/mare.html">
         <span class="fz-italic fz-plate__num">XXII</span>
-        <span class="fz-plate__img"><img src="assets/collections/mare/mare-tempesta.png" alt="Mare Tempesta, sztorm w drewnie" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/mare/mare-tempesta.webp" alt="Mare Tempesta, sztorm w drewnie" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Tempesta</span>
           <span class="fz-mono fz-plate__caption">Mare · FZ–MAR–02 · sztorm</span>
@@ -930,7 +930,7 @@
       </a>
       <a class="fz-plate" href="collezioni/mare.html">
         <span class="fz-italic fz-plate__num">XXIII</span>
-        <span class="fz-plate__img"><img src="assets/collections/mare/mare-vortice.png" alt="Mare Vortice, wir koncentryczny" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/mare/mare-vortice.webp" alt="Mare Vortice, wir koncentryczny" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Vortice</span>
           <span class="fz-mono fz-plate__caption">Mare · FZ–MAR–03 · wir</span>
@@ -938,7 +938,7 @@
       </a>
       <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
         <span class="fz-italic fz-plate__num">XXIV</span>
-        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-esagono.png" alt="Geometria Esagono, sześciokątna mozaika" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/geometria/geometria-esagono.webp" alt="Geometria Esagono, sześciokątna mozaika" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Esagono</span>
           <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–03 · sześciokąt</span>
@@ -946,7 +946,7 @@
       </a>
       <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
         <span class="fz-italic fz-plate__num">XXV</span>
-        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-eclissi.png" alt="Geometria Eclissi, pozioma eklipsa" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/geometria/geometria-eclissi.webp" alt="Geometria Eclissi, pozioma eklipsa" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Eclissi</span>
           <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–05 · eklipsa pozioma</span>
@@ -954,7 +954,7 @@
       </a>
       <a class="fz-plate fz-plate--wide" href="collezioni/geometria.html">
         <span class="fz-italic fz-plate__num">XXVI</span>
-        <span class="fz-plate__img"><img src="assets/collections/geometria/geometria-luna.png" alt="Geometria Luna, frez fazy księżyca" loading="lazy"></span>
+        <span class="fz-plate__img"><img decoding="async" src="assets/collections/geometria/geometria-luna.webp" alt="Geometria Luna, frez fazy księżyca" loading="lazy"></span>
         <span class="fz-plate__meta">
           <span class="fz-display fz-plate__name">Luna</span>
           <span class="fz-mono fz-plate__caption">Geometria · FZ–GEO–06 · księżyc</span>
@@ -1000,7 +1000,7 @@
   <section class="fz-home-case" aria-labelledby="fz-case-title">
     <div class="fz-home-case__inner">
       <figure class="fz-home-case__media">
-        <img src="assets/collections/interni/interno-yacht-onda.png" alt="Wnętrze jachtu z panelami Onda na posadzce i zabudowie" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/interno-yacht-onda.webp" alt="Wnętrze jachtu z panelami Onda na posadzce i zabudowie" loading="lazy">
         <figcaption class="fz-mono fz-home-case__caption">
           <span>Onda · Yacht</span>
           <span>Noce Caldo · światło pośrednie</span>
@@ -1076,7 +1076,7 @@
 
     <div class="fz-home-process">
       <figure class="fz-home-process__visual">
-        <img src="assets/collections/interni/interno-stadio-salone.png" alt="Salon z panelami Stadio i ciągłym rytmem frezu" loading="lazy">
+        <img decoding="async" src="assets/collections/interni/interno-stadio-salone.webp" alt="Salon z panelami Stadio i ciągłym rytmem frezu" loading="lazy">
         <figcaption class="fz-mono">
           <span>Montaggio · Stadio</span>
           <span>rysunek prowadzony przez łączenia paneli</span>
@@ -1125,7 +1125,7 @@
 
     <div class="fz-home-samples" aria-label="Zestaw próbek Frezze">
       <figure class="fz-home-samples__image">
-        <img src="assets/collections/stadio/stadio-miniatura.jpg" alt="Próbka frezowanego panelu Stadio Miniatura w orzechu" loading="lazy">
+        <img decoding="async" src="assets/collections/stadio/stadio-miniatura.webp" alt="Próbka frezowanego panelu Stadio Miniatura w orzechu" loading="lazy">
         <figcaption class="fz-mono">
           <span>Noce Canaletto</span>
           <span>olej mat · frez CNC</span>
